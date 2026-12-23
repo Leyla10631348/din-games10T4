@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>درس چهارم: آینده روشن — بازی آموزشی تعاملی دین و زندگی دهم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta Palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fbf7f1;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border-soft: #c98a6b;
+      --tertiary-border-soft: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --error-border-soft: #df9d9d;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3b1a;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f6ebd5;
+      --on-secondary-container: #664512;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e8;
+      --on-error-container: #7f1b1b;
+
+      /* Semantic & Data */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --warning-container: #f7ebd3;
+      --on-warning-container: #664512;
+      --focus: #b84a24;
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Pair matching accent tokens */
+      --pair-1-bg: #f7ebe0;
+      --pair-1-fg: #7d2e12;
+      --pair-2-bg: #e1efe9;
+      --pair-2-fg: #13473d;
+      --pair-3-bg: #f6ebd5;
+      --pair-3-fg: #664512;
+      --pair-4-bg: #efe3ea;
+      --pair-4-fg: #6b284d;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+      --font-nastaliq: 'Noto Nastaliq Urdu', 'Amiri', serif;
+      --font-quran: 'Amiri', 'Vazirmatn', serif;
+
+      /* Type scale (Focused Tool / Dashboard ratio) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.18rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Radii */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.28);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, transparent, #b5893e, transparent);
+      --timer-bar-gradient: linear-gradient(90deg, #b84a24, #b5893e, #1d6356);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead & Bismillah Nastaliq Banner */
+    .masthead {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    .bismillah-frame {
+      text-align: center;
+      padding: var(--space-sm) var(--space-md) var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .bismillah-text {
+      font-family: var(--font-nastaliq);
+      font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      font-weight: 700;
+      line-height: 2.35;
+      color: var(--secondary);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-block: var(--space-xs);
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .masthead-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-soft);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Student Name Registration Panel */
+    .student-box {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .input-group {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-wrap {
+      flex: 1;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 10px 14px;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-left: 32px;
+      cursor: pointer;
+    }
+
+    .textarea-input {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.75;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-card);
+      box-shadow: var(--focus-ring);
+    }
+
+    .student-status-line {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.4em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error-border-soft);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* KPI Arch Cards Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: 20px 16px 16px;
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-card.is-featured .kpi-value { color: var(--primary); }
+    .kpi-caption {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Mode Navigation Bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 6px 14px;
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* View Panels */
+    .view-panel { display: none; gap: var(--space-lg); }
+    .view-panel.is-active { display: grid; animation: fadeInUp var(--dur-long) var(--ease-out); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Management Control Console */
+    .panel-box {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .launch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Stage Cards Grid */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stage-card-wrap { container-type: inline-size; }
+
+    .stage-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      height: 100%;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .stage-card.is-complete {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border-soft);
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stage-num {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .stage-card.is-complete .stage-num {
+      background: var(--tertiary);
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .stage-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Active Game Arena */
+    .game-arena {
+      background: var(--surface-card);
+      border: 2px solid var(--primary-border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .arena-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .arena-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-widget.is-urgent {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error-border-soft);
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--timer-bar-gradient);
+      transition: width 250ms linear;
+    }
+
+    /* Quranic Verse Display Block */
+    .quran-block {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quran-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quran-arabic {
+      font-family: var(--font-quran);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 2.15;
+      color: var(--on-surface);
+      margin: 0;
+      text-align: center;
+      padding: var(--space-xs) 0;
+    }
+    .quran-translation-box {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+    .quran-translation-box strong {
+      color: var(--tertiary);
+    }
+
+    /* Question Prompt & Hint */
+    .question-stem {
+      font-size: clamp(1.06rem, 1rem + 0.3vw, 1.22rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .hint-box {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Interactive Question Types */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .options-grid.is-single-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .option-btn {
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: 14px 16px;
+      min-height: 54px;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.6;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+    }
+    .option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .option-btn.is-correct .opt-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Matching Mechanic */
+    .matching-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .match-col {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .match-col-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .match-item {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 12px 14px;
+      min-height: 52px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .match-item:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .match-item.is-selected {
+      box-shadow: 0 0 0 2px var(--primary);
+      background: var(--primary-container);
+    }
+    .match-badge {
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pair-color-0 { background: var(--pair-1-bg); color: var(--pair-1-fg); }
+    .pair-color-1 { background: var(--pair-2-bg); color: var(--pair-2-fg); }
+    .pair-color-2 { background: var(--pair-3-bg); color: var(--pair-3-fg); }
+    .pair-color-3 { background: var(--pair-4-bg); color: var(--pair-4-fg); }
+
+    /* Feedback Box */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      animation: fadeInUp var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-success {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-panel.is-error {
+      background: var(--error-container);
+      border: 1px solid var(--error-border-soft);
+      color: var(--on-error-container);
+    }
+    .feedback-panel.is-info {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border-soft);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .explanation-box {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--warm-hairline);
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    /* Study Guide Cards & Interactive Simulator */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .verse-study-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .wager-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .wager-matrix th, .wager-matrix td {
+      padding: 12px 14px;
+      border-bottom: var(--warm-hairline);
+      text-align: right;
+      vertical-align: top;
+    }
+    .wager-matrix th {
+      background: var(--surface-container);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .wager-cell-highlight {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+    .wager-cell-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    /* Badges & Leaderboard */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .badge-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: 18px 14px;
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+      opacity: 0.62;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .badge-card.is-unlocked {
+      opacity: 1;
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+      box-shadow: var(--soft-shadow);
+    }
+    .badge-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      margin: 0 auto var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .badge-card.is-unlocked .badge-icon-circle {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .data-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .data-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table tr.is-current-student {
+      background: var(--tertiary-container);
+      font-weight: 800;
+      color: var(--on-tertiary-container);
+    }
+
+    /* Report Card & Chart */
+    .report-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .chart-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 320px;
+      position: relative;
+    }
+
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .inline-msg.is-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .inline-msg.is-success {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      padding: var(--space-md) 0 var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+
+    @container (max-width: 320px) {
+      .stage-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .masthead-top,
+      .filter-grid,
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .masthead, .panel-box, .game-arena {
+        padding: var(--space-md);
+      }
+      .kpi-grid,
+      .options-grid,
+      .matching-board {
+        grid-template-columns: 1fr;
+      }
+      .input-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead: Bismillah Nastaliq + Lesson Title + Student Name Registration -->
+    <header class="masthead">
+      <div class="bismillah-frame">
+        <p class="bismillah-text" lang="ar" dir="rtl">بسم الله الرحمن الرحیم</p>
+        <div class="ornament-rule">◆ بخش اوّل: تفکر و اندیشه — دین و زندگی پایه دهم ◆</div>
+      </div>
+
+      <div class="masthead-top">
+        <div>
+          <div class="kicker-row">
+            <span class="badge-emerald">
+              <i data-lucide="book-open" width="14" height="14" aria-hidden="true"></i>
+              دین و زندگی دهم
+            </span>
+            <span class="badge-brass">
+              <i data-lucide="award" width="14" height="14" aria-hidden="true"></i>
+              تهیه‌کننده: لیلا بیگی خردمند
+            </span>
+          </div>
+          <h1 class="hero-title">درس چهارم: <em>آینده روشن</em></h1>
+          <p class="hero-subtitle">
+            بازی آموزشی تعاملی و چندمنظوره برای تسلط عمیق بر آیات، احادیث و برهان‌های عقلی معاد؛ همراه با چالش‌های مرحله‌ای، زمان‌سنج هوشمند، مدال‌های افتخار و کارنامه تحلیلی پیشرفت.
+          </p>
+        </div>
+
+        <div class="student-box">
+          <div class="input-group">
+            <div class="field-wrap">
+              <label class="field-label" for="student-name-input">
+                <i data-lucide="user-check" width="15" height="15" aria-hidden="true"></i>
+                نام و نام خانوادگی دانش‌آموز (برای ثبت در کارنامه)
+              </label>
+              <input
+                type="text"
+                id="student-name-input"
+                class="text-input"
+                maxlength="60"
+                autocomplete="name"
+                onkeydown="handleStudentNameKey(event)"
+              >
+            </div>
+            <button type="button" class="btn btn-primary" onclick="saveStudentName()">
+              ثبت نام
+            </button>
+          </div>
+          <div class="student-status-line" id="student-status-line">
+            <span>نام خود را وارد کرده و «ثبت نام» را بزنید تا در کارنامه ثبت شود.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top KPI Arch Cards -->
+    <section class="kpi-grid" aria-label="خلاصه وضعیت دانش‌آموز">
+      <article class="arch-card is-featured">
+        <span class="kpi-label">امتیاز کل شما</span>
+        <span class="kpi-value" id="kpi-score">۰</span>
+        <span class="kpi-caption" id="kpi-rank">رتبه علمی: جویندهٔ حقیقت</span>
+      </article>
+      <article class="arch-card">
+        <span class="kpi-label">پیشرفت در درس چهارم</span>
+        <span class="kpi-value" id="kpi-progress">۰٪</span>
+        <span class="kpi-caption" id="kpi-progress-sub">۰ از ۲۶ پرسش حل‌شده</span>
+      </article>
+      <article class="arch-card">
+        <span class="kpi-label">دقت پاسخ‌گویی و زنجیره</span>
+        <span class="kpi-value" id="kpi-accuracy">۰٪</span>
+        <span class="kpi-caption" id="kpi-streak">بهترین زنجیره پاسخ صحیح: ۰</span>
+      </article>
+      <article class="arch-card">
+        <span class="kpi-label">نشان‌های افتخار</span>
+        <span class="kpi-value" id="kpi-badges">۰ / ۸</span>
+        <span class="kpi-caption">تکمیل مدال‌های یادگیری</span>
+      </article>
+    </section>
+
+    <!-- Navigation Mode Switcher -->
+    <nav class="nav-bar" aria-label="بخش‌های اصلی سامانه">
+      <div class="nav-buttons">
+        <button type="button" class="nav-btn is-active" id="nav-btn-play" onclick="switchView('play')">
+          <i data-lucide="gamepad-2" width="17" height="17" aria-hidden="true"></i>
+          داشبورد و بازی آموزشی
+        </button>
+        <button type="button" class="nav-btn" id="nav-btn-guide" onclick="switchView('guide')">
+          <i data-lucide="compass" width="17" height="17" aria-hidden="true"></i>
+          راهنمای آموزشی درس
+        </button>
+        <button type="button" class="nav-btn" id="nav-btn-badges" onclick="switchView('badges')">
+          <i data-lucide="trophy" width="17" height="17" aria-hidden="true"></i>
+          مدال‌ها و رتبه‌بندی
+        </button>
+        <button type="button" class="nav-btn" id="nav-btn-report" onclick="switchView('report')">
+          <i data-lucide="file-bar-chart" width="17" height="17" aria-hidden="true"></i>
+          کارنامه و گزارش پیشرفت
+        </button>
+      </div>
+
+      <button type="button" class="audio-toggle" id="sound-toggle-btn" onclick="toggleSound()">
+        <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+        <span id="sound-toggle-label">صدای بازخورد: روشن</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: Management Dashboard & Interactive Game -->
+    <section class="view-panel is-active" id="view-play">
+      <!-- Management Selection Console -->
+      <div class="panel-box">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="sliders-horizontal" width="22" height="22" aria-hidden="true"></i>
+            داشبورد مدیریتی و تنظیم بازی
+          </h2>
+          <span class="badge-terracotta">۶ قالب متنوع سوال (بدون جای‌خالی)</span>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field-wrap">
+            <label class="field-label" for="filter-stage">انتخاب مرحله درس چهارم</label>
+            <select id="filter-stage" class="select-input" onchange="updateFilterPreview()">
+              <option value="all">همه مراحل (ماراتن کامل درس ۴)</option>
+              <option value="1">مرحله ۱: اهمیت معاد و ریشهٔ انکار</option>
+              <option value="2">مرحله ۲: امکان معاد و قدرت الهی</option>
+              <option value="3">مرحله ۳: ضرورت معاد و حکمت الهی</option>
+              <option value="4">مرحله ۴: عدل الهی و آثار جاودانگی</option>
+              <option value="5">مرحله ۵: برهان عقلی و حدیث امام رضا (ع)</option>
+            </select>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="filter-difficulty">سطح دشواری</label>
+            <select id="filter-difficulty" class="select-input" onchange="updateFilterPreview()">
+              <option value="all">همه سطوح (آسان تا دشوار)</option>
+              <option value="easy">آسان (شناخت و یادآوری)</option>
+              <option value="medium">متوسط (درک و تطبیق آیات)</option>
+              <option value="hard">دشوار (تحلیل، معما و تشریحی)</option>
+            </select>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="filter-type">نوع بازی و پرسش</label>
+            <select id="filter-type" class="select-input" onchange="updateFilterPreview()">
+              <option value="all">همه انواع سوالات (۶ نوع)</option>
+              <option value="conceptual">مفهومی (آیه‌محور)</option>
+              <option value="mc">چهارگزینه‌ای</option>
+              <option value="tf">درست و نادرست</option>
+              <option value="match">جورکردنی تعاملی</option>
+              <option value="riddle">معمایی و استدلالی</option>
+              <option value="descriptive">تشریحی (اندیشه و تحقیق)</option>
+            </select>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="filter-timer">حالت زمان‌سنج</label>
+            <select id="filter-timer" class="select-input" onchange="onTimerModeChange()">
+              <option value="timed">زمان‌دار چالشی (۶۰ ثانیه با امتیاز سرعت)</option>
+              <option value="untimed">تدبّر آزاد (بدون فشار زمان)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="launch-bar">
+          <div>
+            <strong id="filter-count-label">۲۶ پرسش منطبق با انتخاب شما آماده است.</strong>
+            <div id="filter-message" style="font-size:0.86rem; color:var(--on-surface-variant);">
+              می‌توانید چالش دلخواه را شروع کنید یا مستقیماً یکی از ۵ مرحله زیر را برگزینید.
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="startWeaknessReview()" id="btn-review-weak">
+              مرور اشتباهات و سوالات حل‌نشده
+            </button>
+            <button type="button" class="btn btn-primary" onclick="startFilteredGame()" id="btn-start-filtered">
+              <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+              شروع چالش انتخابی
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Game Arena (hidden until a game starts) -->
+      <div class="game-arena" id="game-arena" style="display:none;">
+        <div class="arena-topbar">
+          <div class="arena-meta">
+            <span class="badge-terracotta" id="arena-stage-badge">مرحله ۱</span>
+            <span class="badge-emerald" id="arena-type-badge">مفهومی</span>
+            <span class="badge-brass" id="arena-diff-badge">آسان</span>
+            <span style="font-weight:700; font-size:0.9rem;" id="arena-progress-text">سوال ۱ از ۵</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <div class="timer-widget" id="timer-widget">
+              <i data-lucide="clock" width="16" height="16" aria-hidden="true"></i>
+              <span id="timer-display">۰۰:۶۰</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="timer-pause-btn" onclick="toggleTimerPause()">
+              توقف زمان
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeGameArena()">
+              بازگشت به مراحل
+            </button>
+          </div>
+        </div>
+
+        <div class="timer-bar-wrap" id="timer-bar-wrap">
+          <div class="timer-bar-fill" id="timer-bar-fill" style="width:100%;"></div>
+        </div>
+
+        <!-- Question Body Container -->
+        <div id="question-container" style="display:grid; gap:var(--space-md);"></div>
+
+        <!-- Smart Feedback & Comprehensive Explanation Container -->
+        <div id="feedback-container" style="display:none;"></div>
+      </div>
+
+      <!-- 5 Stages Progress Grid -->
+      <div class="panel-box">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="layers" width="22" height="22" aria-hidden="true"></i>
+            مراحل آموزشی درس چهارم: آینده روشن
+          </h2>
+          <span style="font-size:0.88rem; color:var(--on-surface-variant);">هر مرحله مجموعه‌ای از آیات، مفاهیم، معماها و تحلیل‌های درس را پوشش می‌دهد</span>
+        </div>
+
+        <div class="stages-grid" id="stages-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Interactive Study Guide -->
+    <section class="view-panel" id="view-guide">
+      <div class="panel-box">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="book-open-check" width="22" height="22" aria-hidden="true"></i>
+            راهنمای جامع درس چهارم: آینده روشن
+          </h2>
+          <span class="badge-emerald">مرور آیات، برهان‌ها و پیام‌های کلیدی</span>
+        </div>
+
+        <p style="margin:0; color:var(--on-surface-variant);">
+          پیش از ورود به مراحل چالشی یا پس از آن، می‌توانید ساختار کامل درس چهارم را در چهار محور کلیدی مرور کنید و تیک «مطالعه و تدبّر شد» را برای ثبت در پیشرفت خود بزنید.
+        </p>
+
+        <!-- Key Concepts Summary -->
+        <div class="study-grid">
+          <article class="verse-study-card">
+            <span class="badge-terracotta" style="justify-self:start;">محور ۱: امکان معاد (قدرت الهی)</span>
+            <h3 style="margin:0; font-size:1.05rem;">چرا برخی معاد را انکار می‌کنند؟</h3>
+            <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+              زیرا معاد را با <strong>قدرت محدود بشری</strong> می‌سنجند؛ حال آنکه بعید بودن برای انسان دلیل بر محال بودن نیست. قرآن دو دلیل اصلی برای امکان معاد می‌آورد:
+            </p>
+            <ul style="margin:0; padding-right:1.25rem; font-size:0.9rem; display:grid; gap:6px;">
+              <li><strong>آفرینش نخستین:</strong> کسی که نخستین بار انسان و آسمان‌ها و زمین را پدید آورد، بر بازآفرینی تواناست (یس ۷۸ تا ۸۱ — الخلّاق العلیم).</li>
+              <li><strong>تکیه بر قدرت بی‌نهایت:</strong> خداوند حتی قادر است سرانگشتان منحصربه‌فرد هر انسان (بَنان) را دوباره سامان دهد (قیامت ۳ و ۴).</li>
+            </ul>
+          </article>
+
+          <article class="verse-study-card">
+            <span class="badge-brass" style="justify-self:start;">محور ۲: ضرورت معاد (حکمت الهی)</span>
+            <h3 style="margin:0; font-size:1.05rem;">لازمهٔ حکیم بودن پروردگار</h3>
+            <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+              حکمت الهی ایجاب می‌کند هیچ کاری بیهوده و عبث نباشد (ص ۲۷). همان‌طور که در برابر احساس تشنگی و گرسنگی، آب و غذا آفریده شده است:
+            </p>
+            <ul style="margin:0; padding-right:1.25rem; font-size:0.9rem; display:grid; gap:6px;">
+              <li>در وجود انسان <strong>میل به جاودانگی</strong> و استعدادهای بی‌کران نهاده شده است.</li>
+              <li>اگر سرانجام انسان از خاک برآمدن و دوباره خاک شدن بدون معاد باشد، آمدن و رفتن ما و آفرینش این سرمایه‌ها عبث خواهد بود.</li>
+            </ul>
+          </article>
+
+          <article class="verse-study-card">
+            <span class="badge-emerald" style="justify-self:start;">محور ۳: ضرورت معاد (عدل الهی و جاودانگی)</span>
+            <h3 style="margin:0; font-size:1.05rem;">نارسایی دنیا و باز شدن پنجرهٔ جاودانگی</h3>
+            <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+              خداوند عادل است و مؤمنان نیکوکار را با مفسدان و بدکاران برابر قرار نمی‌دهد (ص ۲۸). دنیا جایگاه تحقق کامل عدل نیست، زیرا:
+            </p>
+            <ul style="margin:0; padding-right:1.25rem; font-size:0.9rem; display:grid; gap:6px;">
+              <li>همه در دنیا به پاداش یا سزای تمام اعمالشان نمی‌رسند و پیش از آن می‌میرند.</li>
+              <li>دنیا <strong>ظرفیت</strong> پاداش شهادت یا کیفر جنایاتی مانند کشتار صدها هزار انسان بی‌گناه را ندارد.</li>
+              <li>اعتقاد به معاد <strong>پنجرهٔ جاودانگی</strong> را می‌گشاید، هیچ عمل نیکی را بی‌پاداش نمی‌گذارد و تاب‌آوری را افزایش می‌دهد.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Quranic Verses Interactive Explorer -->
+        <h3 style="margin:var(--space-sm) 0 0; font-size:1.15rem;">تابلوی آیات شریفهٔ درس چهارم (متن، ترجمه و پیام تدبّری)</h3>
+        <div id="study-verses-list" style="display:grid; gap:var(--space-md);"></div>
+
+        <!-- Interactive Wager & Logic Matrix ("کی رفته و کی برگشته؟") -->
+        <div class="verse-study-card">
+          <div class="section-header" style="border-bottom:none; padding-bottom:0;">
+            <h3 style="margin:0; font-size:1.08rem;">تحلیلگر منطقِ احتیاط عقلی و مناظرهٔ امام رضا (ع)</h3>
+            <span class="badge-brass">احتجاج طبرسی، ج ۲، ص ۱۷۱</span>
+          </div>
+          <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+            در پاسخ به شبههٔ «چه کسی از آن جهان برگشته که خبر آورده باشد؟»، شرط عقل و منطق استدلال امام رضا (ع) را در جدول ماتریس زیر بررسی کنید:
+          </p>
+          <div style="overflow-x:auto;">
+            <table class="wager-matrix">
+              <thead>
+                <tr>
+                  <th>انتخاب انسان در دنیا</th>
+                  <th>فرض اول: اگر قیامتی نباشد (که هست)</th>
+                  <th>فرض دوم: اگر قیامت و حساب و کتاب حق باشد (که حتمی است)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>مؤمن و رانندهٔ محتاط</strong><br><span style="font-size:0.84rem; color:var(--on-surface-variant);">نماز، روزه، دوری از مسکرات و مواد مخدر؛ همراه داشتن وسایل ایمنی جاده</span></td>
+                  <td class="wager-cell-highlight">هیچ ضرر و زیانی نکرده است؛ بلکه از زندگی سالم‌تر، آرام‌تر و پاک‌تر در دنیا نیز بهره برده است (یکسان در فرض اول).</td>
+                  <td class="wager-cell-highlight">رستگار و سعادتمند ابدی می‌شود و با آمادگی کامل از گردنه‌های سخت مسیر عبور می‌کند.</td>
+                </tr>
+                <tr>
+                  <td><strong>منکر و رانندهٔ بی‌اعتنا</strong><br><span style="font-size:0.84rem; color:var(--on-surface-variant);">تمسخر هشدارهای پیامبران و پلیس راهنمایی و رانندگی</span></td>
+                  <td>سودی بیش از مؤمن نبرده و با پایان هفتاد سال عمر همه چیز برایش تمام شده است.</td>
+                  <td class="wager-cell-danger">زندگانی ابدی و جاوید را به هفتاد سال عمر دنیوی فروخته، زیان‌کار شده و در میانهٔ راه هلاک می‌شود.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="quran-translation-box">
+            <strong>پیامی از حضرت علی (ع) در بخش «بیشتر بدانیم»:</strong>
+            «اگر گوش جان به کلام مردگان باز کنیم از آنها می‌شنویم که چهره‌های زیبایمان پژمرده شد و بدن‌های نازپرورده‌مان پوسیده شد… آگاه باشید! هرگز چیزی مانند بهشت ندیدم که خواستاران آن در خواب غفلت باشند و نه چیزی مانند آتش جهنم که فراریان آن چنین در خواب فرو رفته باشند!»
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Badges & Leaderboard -->
+    <section class="view-panel" id="view-badges">
+      <div class="panel-box">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="medal" width="22" height="22" aria-hidden="true"></i>
+            نشان‌ها و مدال‌های افتخار
+          </h2>
+          <span class="badge-terracotta" id="badges-progress-pill">۰ از ۸ نشان کسب‌شده</span>
+        </div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </div>
+
+      <div class="panel-box">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i data-lucide="crown" width="22" height="22" aria-hidden="true"></i>
+            جدول رتبه‌بندی تراز علمی درس چهارم
+          </h2>
+          <div style="display:flex; gap:var(--space-sm); align-items:center;">
+            <label for="leaderboard-sort" class="field-label" style="margin:0;">مرتب‌سازی:</label>
+            <select id="leaderboard-sort" class="select-input" style="min-height:38px; padding-block:6px; width:auto;" onchange="renderLeaderboard()">
+              <option value="score">بر اساس امتیاز کل</option>
+              <option value="accuracy">بر اساس دقت پاسخ</option>
+              <option value="completed">بر اساس تعداد سوال حل‌شده</option>
+            </select>
+          </div>
+        </div>
+        <p style="margin:0; font-size:0.86rem; color:var(--on-surface-variant);">
+          ردیف سبز رنگ جایگاه زندهٔ شما را در میان رده‌های تراز نمونهٔ کلاس نمایش می‌دهد و با هر پاسخ صحیح یا کسب مدال به‌روزرسانی می‌شود.
+        </p>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>رتبه</th>
+                <th>نام و نام خانوادگی</th>
+                <th>عنوان سطح</th>
+                <th>امتیاز کل</th>
+                <th>دقت پاسخ</th>
+                <th>پرسش‌های حل‌شده</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Student Report Card & Analytics -->
+    <section class="view-panel" id="view-report">
+      <div class="panel-box">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              <i data-lucide="award" width="22" height="22" aria-hidden="true"></i>
+              کارنامه و گزارش کامل پیشرفت دانش‌آموز
+            </h2>
+            <div style="font-size:0.88rem; color:var(--on-surface-variant); margin-top:4px;">
+              درس چهارم: آینده روشن • تهیه‌کننده: لیلا بیگی خردمند
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-tertiary btn-sm" onclick="exportReportCard()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              دریافت گزارش کارنامه
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              بازنشانی پیشرفت
+            </button>
+          </div>
+        </div>
+
+        <div class="launch-bar" id="report-identity-banner">
+          <div>
+            <div style="font-size:var(--label-size); color:var(--on-surface-variant); font-weight:700;">مشخصات دانش‌آموز</div>
+            <div style="font-size:1.25rem; font-weight:800;" id="report-student-name">دانش‌آموز مهمان (نام خود را در بالای صفحه ثبت کنید)</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge-emerald" id="report-grade-badge">ارزیابی: در انتظار شروع</span>
+            <span class="badge-brass" id="report-avg-time">میانگین زمان پاسخ: ۰ ثانیه</span>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <div class="chart-box">
+            <h3 style="margin:0 0 var(--space-sm); font-size:1rem;">نمودار تسلط در ۵ محور درس چهارم</h3>
+            <div style="position:relative; min-height:280px;">
+              <canvas id="mastery-chart"></canvas>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="verse-study-card">
+              <h3 style="margin:0; font-size:1rem;">تحلیل هوشمند نقاط قوت و پیشنهاد مرور</h3>
+              <div id="report-diagnosis" style="font-size:0.92rem; line-height:1.75;"></div>
+            </div>
+
+            <div class="verse-study-card">
+              <h3 style="margin:0; font-size:1rem;">عملکرد بر اساس نوع پرسش</h3>
+              <div id="report-type-breakdown" style="display:grid; gap:var(--space-xs);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:var(--space-sm) 0; font-size:1.05rem;">ریزِ کارنامه و وضعیت پاسخ به پرسش‌ها</h3>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کد</th>
+                  <th>محور / مرحله</th>
+                  <th>نوع پرسش</th>
+                  <th>سطح</th>
+                  <th>وضعیت</th>
+                  <th>امتیاز کسب‌شده</th>
+                </tr>
+              </thead>
+              <tbody id="report-detail-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      برگرفته از کتاب دین و زندگی پایه دهم (درس چهارم: آینده روشن) • طراحی و تهیه محتوای آموزشی: لیلا بیگی خردمند
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STAGES = [
+      {
+        id: 1,
+        title: `اهمیت معاد و ریشهٔ انکار`,
+        desc: `ضرورت اندیشیدن به معاد و شناخت انگیزهٔ فکری منکران (سنجش قدرت الهی با توان محدود بشر و سوره یس ۷۸).`,
+        shortName: `اهمیت و ریشهٔ انکار`
+      },
+      {
+        id: 2,
+        title: `امکان معاد و قدرت بی‌پایان الهی`,
+        desc: `برهان آفرینش نخستین، اسماء الهی الخلّاق العلیم و شگفتی سامان‌دهی سرانگشتان (یس ۷۹–۸۱ و قیامت ۳–۴).`,
+        shortName: `امکان و قدرت الهی`
+      },
+      {
+        id: 3,
+        title: `ضرورت معاد و حکمت الهی`,
+        desc: `بیهوده نبودن آفرینش آسمان و زمین (ص ۲۷) و نسبت میان استعدادهای والای انسان با حیات جاودان.`,
+        shortName: `حکمت الهی`
+      },
+      {
+        id: 4,
+        title: `عدل الهی و آثار جاودانگی`,
+        desc: `نابرابری نیکوکار و مفسد (ص ۲۸–۲۹)، نارسایی ظرفیت دنیا برای پاداش و کیفر، و باز شدن پنجرهٔ جاودانگی.`,
+        shortName: `عدل و جاودانگی`
+      },
+      {
+        id: 5,
+        title: `منطق فطرت، برهان عقلی و حدیث امام رضا (ع)`,
+        desc: `پاسخ به شبههٔ «کی رفته و کی برگشته؟»، تمثیل راننده و پلیس، حدیث احتجاج و پیام بیدارگر حضرت علی (ع).`,
+        shortName: `برهان عقلی و احادیث`
+      }
+    ];
+
+    const STUDY_VERSES = [
+      {
+        id: `v_yasin`,
+        ref: `سوره یٰسۤ، آیات ۷۸ تا ۸۱`,
+        arabic: `وَضَرَبَ لَنَا مَثَلًا وَنَسِيَ خَلْقَهُ ۖ قَالَ مَنْ يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ ﴿٧٨﴾ قُلْ يُحْيِيهَا الَّذِي أَنْشَأَهَا أَوَّلَ مَرَّةٍ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ ﴿٧٩﴾ أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِقَادِرٍ عَلَىٰ أَنْ يَخْلُقَ مِثْلَهُمْ ۚ بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ ﴿٨١﴾`,
+        translation: `و برای ما مثَلی زد و آفرینش خود را فراموش کرد؛ گفت: چه کسی این استخوان‌ها را زنده می‌کند در حالی که پوسیده‌اند؟ بگو: همان کسی آن را زنده می‌کند که نخستین بار پدید آورد و او به هر آفرینشی داناست... آیا کسی که آسمان‌ها و زمین را آفریده توانا نیست همانند آنان را بیافریند؟ آری می‌تواند که او آفرینشگر داناست.`,
+        takeaway: `نخستین دلیل امکان معاد: یادآوری آفرینش نخستین انسان و عظمت آسمان‌ها و زمین؛ تکیه بر اسماء الهی «الخلّاق» (آفرینشگر) و «العلیم» (دانا).`
+      },
+      {
+        id: `v_qiyamah`,
+        ref: `سوره قیامت، آیات ۳ و ۴`,
+        arabic: `أَيَحْسَبُ الْإِنْسَانُ أَلَّنْ نَجْمَعَ عِظَامَهُ ﴿٣﴾ بَلَىٰ قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ ﴿٤﴾`,
+        translation: `آیا انسان می‌پندارد که استخوان‌های پوسیده‌اش را گرد نمی‌آوریم؟ آری، ما قادریم که سرانگشت‌های او را هم سامان دهیم.`,
+        takeaway: `دومین دلیل امکان معاد: تکیه بر قدرت بی‌پایان خداوند تا جایی که حتی دقیق‌ترین و منحصربه‌فردترین بخش بدن یعنی سرانگشتان انسان را دوباره سامان می‌دهد.`
+      },
+      {
+        id: `v_sad_27`,
+        ref: `سوره ص، آیه ۲۷`,
+        arabic: `وَمَا خَلَقْنَا السَّمَاءَ وَالْأَرْضَ وَمَا بَيْنَهُمَا بَاطِلًا ۚ ذَٰلِكَ ظَنُّ الَّذِينَ كَفَرُوا`,
+        translation: `و ما آسمان و زمین و آنچه را که بین آن دو است، بیهوده نیافریده‌ایم؛ این پندار کسانی است که کفر ورزیده‌اند.`,
+        takeaway: `اولین دلیل ضرورت معاد (حکمت الهی): خداوند حکیم عالم و استعدادهای عظیم انسان را عبث و بیهوده خلق نکرده است.`
+      },
+      {
+        id: `v_sad_28_29`,
+        ref: `سوره ص، آیات ۲۸ و ۲۹`,
+        arabic: `أَمْ نَجْعَلُ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ كَالْمُفْسِدِينَ فِي الْأَرْضِ أَمْ نَجْعَلُ الْمُتَّقِينَ كَالْفُجَّارِ ﴿٢٨﴾ كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ ﴿٢٩﴾`,
+        translation: `آیا کسانی را که ایمان آورده و کارهای شایسته انجام داده‌اند همچون مفسدان در زمین قرار می‌دهیم، یا پرهیزکاران را همانند بدکاران می‌گردانیم؟ کتابی پربرکت است که بر تو نازل کردیم تا در آیات آن تدبّر کنند و خردمندان پند گیرند.`,
+        takeaway: `دومین دلیل ضرورت معاد (عدل الهی): نظام عادلانهٔ الهی هرگز سرنوشت نیکوکاران و مفسدان را یکسان قرار نمی‌دهد؛ از این رو جهانی دیگر برای تحقق کامل عدل ضروری است.`
+      }
+    ];
+
+    const QUESTIONS = [
+      // STAGE 1
+      {
+        id: `q1`,
+        stage: 1,
+        difficulty: `easy`,
+        type: `tf`,
+        prompt: `بعید به نظر رسیدن یک پدیده برای ذهن محدود انسان، به معنای غیرممکن بودن آن در نظام آفرینش و در پیشگاه قدرت الهی نیست.`,
+        correctBool: true,
+        explanation: `درست است. در بخش «دلایل امکان معاد» می‌خوانیم که عده‌ای واقعه‌ای با عظمت معاد را با قدرت محدود خود می‌سنجند و آن را ناممکن می‌پندارند؛ در حالی که بعید بودن چیزی برای بشر هرگز دلیل بر غیرممکن بودن آن نزد خالق هستی نیست.`
+      },
+      {
+        id: `q2`,
+        stage: 1,
+        difficulty: `easy`,
+        type: `mc`,
+        prompt: `قرآن کریم مهم‌ترین انگیزهٔ فکریِ انکار معاد را در میان برخی انسان‌ها چه چیزی معرفی می‌کند؟`,
+        options: [
+          `نشناختن قدرت بی‌پایان خداوند و سنجش معاد با توان محدود بشری`,
+          `نبودن میل به جاودانگی و بقا در فطرت انسان‌ها`,
+          `ناتوانی پیامبران در توضیح دادن نشانه‌های قیامت`,
+          `بی‌نیاز بودن انسان از پاداش اعمال نیک در دنیا`
+        ],
+        correctIndex: 0,
+        explanation: `وقتی انسانِ غافل، پدیدهٔ عظیم زنده شدن دوبارهٔ مردگان را با قدرت محدود خود مقایسه می‌کند به انکار می‌پردازد؛ از این رو قرآن کریم ریشهٔ این خطا را نشناختن قدرت بی‌پایان خدا معرفی می‌کند.`
+      },
+      {
+        id: `q3`,
+        stage: 1,
+        difficulty: `medium`,
+        type: `conceptual`,
+        verseRef: `سوره یٰسۤ، آیه ۷۸`,
+        verseArabic: `وَضَرَبَ لَنَا مَثَلًا وَنَسِيَ خَلْقَهُ ۖ قَالَ مَنْ يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ`,
+        verseTranslation: `و برای ما مثَلی زد و آفرینش خود را فراموش کرد؛ گفت: چه کسی این استخوان‌ها را زنده می‌کند در حالی که پوسیده‌اند؟`,
+        prompt: `با تدبّر در متن و ترجمهٔ این آیه شریفه، خطای بنیادین فردِ منکر معاد در طرح پرسش «چه کسی استخوان‌های پوسیده را زنده می‌کند؟» چه بوده است؟`,
+        options: [
+          `فراموش کردن چگونگی آفرینش نخستینِ خود از خاک و بی‌حیات، و غفلت از قدرت خالق`,
+          `نشناختن ساختار شیمیایی استخوان‌های بدن انسان`,
+          `تصور کردن اینکه روح انسان هم مانند استخوان‌ها پوسیده می‌شود`,
+          `باور به اینکه زندگی دنیا بی‌نهایت طولانی است`
+        ],
+        correctIndex: 0,
+        explanation: `عبارت «وَنَسِيَ خَلْقَهُ» (آفرینش خود را فراموش کرد) نشان می‌دهد منکر معاد فراموش کرده که خود او نخستین بار از خاک و نطفه‌ای بی‌جان پدید آمده است؛ پس آفرینندهٔ نخستین قطعاً بر زنده کردن دوباره تواناست.`
+      },
+      {
+        id: `q4`,
+        stage: 1,
+        difficulty: `hard`,
+        type: `descriptive`,
+        prompt: `چرا اندیشیدن به موضوع معاد و جهان پس از مرگ، برخلاف تصور برخی افراد، کاملاً به زندگی امروز و تصمیم‌های روزمرهٔ ما مربوط است؟ با تکیه بر درس چهارم توضیح دهید.`,
+        keywords: [`هدف`, `آینده`, `جاودانگی`, `امید`, `برنامه`, `انتخاب`, `عمل`, `پاداش`, `مسئولیت`, `گناه`],
+        modelAnswer: `اندیشیدن به معاد مسیر و مقصد نهایی زندگی ما را مشخص می‌کند. کسی که می‌داند حیاتش با مرگ پایان نمی‌یابد، زندگی خود را هدفمند می‌سازد، برای آیندهٔ ابدی برنامه‌ریزی می‌کند، در سختی‌ها امید و تاب‌آوری بیشتری دارد و می‌داند هیچ کار نیک و بدی بی‌نتیجه نمی‌ماند.`
+      },
+
+      // STAGE 2
+      {
+        id: `q5`,
+        stage: 2,
+        difficulty: `easy`,
+        type: `conceptual`,
+        verseRef: `سوره یٰسۤ، آیات ۷۹ و ۸۱`,
+        verseArabic: `قُلْ يُحْيِيهَا الَّذِي أَنْشَأَهَا أَوَّلَ مَرَّةٍ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ ﴿٧٩﴾ أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِقَادِرٍ عَلَىٰ أَنْ يَخْلُقَ مِثْلَهُمْ ۚ بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ ﴿٨١﴾`,
+        verseTranslation: `بگو: همان کسی آن را زنده می‌کند که نخستین بار پدید آورد و او به هر آفرینشی داناست... آیا کسی که آسمان‌ها و زمین را آفریده توانا نیست همانند آنان را بیافریند؟ آری می‌تواند که او آفرینشگر داناست.`,
+        prompt: `بر اساس این آیات، قرآن کریم کدام دو حقیقت را برای اثبات امکان معاد پیش چشم انسان می‌گذارد و کدام دو اسم الهی را بیان می‌فرماید؟`,
+        options: [
+          `آفرینش نخستین انسان و خلق آسمان‌ها و زمین؛ همراه با دو اسم «الخلّاق» (آفرینشگر) و «العلیم» (دانا)`,
+          `پاداش نیکوکاران و مجازات ستمگران؛ همراه با دو اسم «العادل» و «الحکیم»`,
+          `تغییر فصل‌ها و رویش گیاهان در بهار؛ همراه با دو اسم «الرزّاق» و «الرحیم»`,
+          `آفرینش فرشتگان ثبت اعمال؛ همراه با دو اسم «السمیع» و «البصیر»`
+        ],
+        correctIndex: 0,
+        explanation: `در این آیات خداوند نخست توجه منکران را به آفرینش اولیهٔ انسان و سپس به خلق عظیم آسمان‌ها و زمین جلب می‌کند و در پایان آیه ۸۱ بر دو صفت «الخلّاق» (بسیار آفریننده) و «العلیم» (دانا به همهٔ آفرینش‌ها) تأکید می‌ورزد.`
+      },
+      {
+        id: `q6`,
+        stage: 2,
+        difficulty: `medium`,
+        type: `conceptual`,
+        verseRef: `سوره قیامت، آیات ۳ و ۴`,
+        verseArabic: `أَيَحْسَبُ الْإِنْسَانُ أَلَّنْ نَجْمَعَ عِظَامَهُ ﴿٣﴾ بَلَىٰ قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ ﴿٤﴾`,
+        verseTranslation: `آیا انسان می‌پندارد که استخوان‌های پوسیده‌اش را گرد نمی‌آوریم؟ آری، ما قادریم که سرانگشت‌های او را هم سامان دهیم.`,
+        prompt: `چرا خداوند در کنار گردآوری استخوان‌های پوسیده، به طور خاص بر «سامان‌دهی سرانگشتان (بَنان)» تأکید فرموده است؟`,
+        options: [
+          `برای نشان دادن قدرت بی‌کران الهی در بازآفرینی دقیق‌ترین و منحصربه‌فردترین جزئیات هویتی هر انسان (اثر انگشت)`,
+          `زیرا تنها استخوان‌های انگشتان دست در قبر باقی می‌مانند`,
+          `زیرا در قیامت انسان‌ها فقط از طریق دست‌هایشان سخن می‌گویند`,
+          `زیرا بازآفرینی سرانگشتان آسان‌تر از گردآوری استخوان‌های بزرگ است`
+        ],
+        correctIndex: 0,
+        explanation: `خطوط سرانگشتان هر انسان در جهان منحصربه‌فرد است. اشاره به «نُسَوِّیَ بَنانَهُ» اوج دقت و قدرت بی‌پایان خداوند را نشان می‌دهد؛ یعنی بازآفرینی نه به صورت کلی و مبهم، بلکه با تمام ظرافت‌های دقیق هر فرد انجام می‌گیرد.`
+      },
+      {
+        id: `q7`,
+        stage: 2,
+        difficulty: `easy`,
+        type: `tf`,
+        prompt: `توانایی انسان‌ها در آفرینش و بازگرداندن موجودات، با قدرت بی‌پایان خداوند قابل مقایسه است و هر کاری از بشر برنیاید، از خداوند نیز برنمی‌آید.`,
+        correctBool: false,
+        explanation: `نادرست است. قدرت انسان محدود و آفریده‌شده است، در حالی که قدرت خداوند مطلق و بی‌نهایت است. قرآن برای اصلاح همین مقایسهٔ نادرست، بر آفرینش آسمان‌ها و زمین و سرانگشتان تأکید می‌کند.`
+      },
+      {
+        id: `q8`,
+        stage: 2,
+        difficulty: `medium`,
+        type: `match`,
+        prompt: `هر آیه یا عبارت از بحث «امکان معاد» را به معنای دقیق و پیام آن در سمت چپ متصل کنید.`,
+        pairs: [
+          { right: `يُحْيِيهَا الَّذِي أَنْشَأَهَا أَوَّلَ مَرَّةٍ`, left: `دلیل آفرینش نخستین برای امکان زنده شدن دوباره` },
+          { right: `بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ`, left: `تأکید بر صفت آفرینشگری و علم مطلق الهی` },
+          { right: `قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ`, left: `قدرت بازسازی دقیق‌ترین ظرافت‌های سرانگشتان` },
+          { right: `سنجش معاد با توان محدود بشر`, left: `خطای اصلی منکران در درک قدرت خداوند` }
+        ],
+        explanation: `در این چهار مورد، دو دلیل اصلی امکان معاد (آفرینش نخستین و قدرت بی‌پایان الهی) همراه با اسماء الهی «الخلّاق العلیم» و ریشهٔ خطای منکران به درستی به هم پیوند خورده‌اند.`
+      },
+      {
+        id: `q9`,
+        stage: 2,
+        difficulty: `hard`,
+        type: `riddle`,
+        prompt: `معمای مخترع و اثر هنری: فردی با تماشای یک مجسمهٔ بسیار پیچیده و خردشده، به سازندهٔ اولیهٔ آن می‌گوید: «چون هیچ‌کس در شهر نمی‌تواند تکه‌های پراکندهٔ این مجسمه را دوباره سر هم کند، تو هم نمی‌توانی!» اگر با منطق آیات سوره یس و سوره قیامت به او پاسخ دهیم، اشکال استدلالش در چیست؟`,
+        hint: `دو نکته را در نظر بگیرید: ۱) سازنده بار اول از هیچ آن را ساخته است. ۲) توان شهروندان با توان سازنده یکی نیست.`,
+        options: [
+          `هم توان محدود دیگران را با قدرت آفرینشگر اصلی قیاس کرده و هم فراموش کرده است که آفرینش نخستین بدون الگو از بازسازی دوباره دشوارتر بوده است`,
+          `تکه‌های مجسمه را باید با چسب‌های صنعتی به هم متصل کرد نه با مهارت سازنده`,
+          `این معما نشان می‌دهد که بازسازی اشیاء تنها در مورد فلزات ممکن است`,
+          `سازندهٔ اولیه پس از ساخت مجسمه دیگر دانشی دربارهٔ طراحی آن ندارد`
+        ],
+        correctIndex: 0,
+        explanation: `دقیقاً همین است! اولاً ناتوانی دیگران دلیل ناتوانی آفریدگار نیست، و ثانیاً کسی که در آغاز توانسته آسمان‌ها و زمین و انسان را بیافریند و به همهٔ اجزا داناست، بر گردآوری و سامان دادن دوبارهٔ استخوان‌ها و سرانگشتان بسیار تواناست.`
+      },
+
+      // STAGE 3
+      {
+        id: `q10`,
+        stage: 3,
+        difficulty: `easy`,
+        type: `conceptual`,
+        verseRef: `سوره ص، آیه ۲۷`,
+        verseArabic: `وَمَا خَلَقْنَا السَّمَاءَ وَالْأَرْضَ وَمَا بَيْنَهُمَا بَاطِلًا ۚ ذَٰلِكَ ظَنُّ الَّذِينَ كَفَرُوا`,
+        verseTranslation: `و ما آسمان و زمین و آنچه را که بین آن دو است، بیهوده نیافریده‌ایم؛ این پندار کسانی است که کفر ورزیده‌اند.`,
+        prompt: `این آیه شریفه از سورهٔ ص، کدام صفت الهی را مبنای «ضرورت معاد» قرار می‌دهد و انکار معاد را هم‌معنای چه پنداری می‌داند؟`,
+        options: [
+          `صفت «حکمت الهی»؛ و انکار معاد را به معنای باطل و بیهوده پنداشتن آفرینش جهان می‌داند`,
+          `صفت «قدرت الهی»؛ و انکار معاد را نشانهٔ ناتوانی در محاسبهٔ عمر می‌داند`,
+          `صفت «رزّاقیت الهی»؛ و انکار معاد را باعث کاهش روزی مردم می‌داند`,
+          `صفت «ستّاریت الهی»؛ و انکار معاد را نشانهٔ فراموشی تاریخ می‌داند`
+        ],
+        correctIndex: 0,
+        explanation: `واژهٔ «بَاطِلًا» (بیهوده و بی‌هدف) مستقیماً به حکمت خداوند اشاره دارد. لازمهٔ حکیم بودن خدا این است که جهان و انسان را بیهوده خلق نکرده باشد؛ در حالی که بدون معاد، آمدن و رفتن انسان به سوی خاک بی‌ثمر و عبث خواهد بود.`
+      },
+      {
+        id: `q11`,
+        stage: 3,
+        difficulty: `medium`,
+        type: `mc`,
+        prompt: `در درس چهارم، چرا مثالِ «تشنگی و آفرینش آب» و «گرسنگی و آفرینش غذا» در بحث حکمت الهی مطرح شده است؟`,
+        options: [
+          `تا نشان دهد خدا برای هر گرایش درونی پاسخ متناسب قرار داده، پس برای گرایش فطری جاودانگی و استعدادهای بی‌کران انسان نیز باید معاد وجود داشته باشد`,
+          `تا ثابت کند نیازهای جسمی انسان در دنیا ارزش بیشتری از نیازهای روحی دارد`,
+          `تا یادآوری کند که در بهشت نیز انسان به آب و غذا نیازمند است`,
+          `تا بیان کند که بدون آب و غذا انسان نمی‌تواند به خدا فکر کند`
+        ],
+        correctIndex: 0,
+        explanation: `در نظام حکیمانهٔ خلقت، هیچ نیاز و تمایلی بدون پاسخ رها نشده است. همان‌گونه که تشنگی و گرسنگی گواه وجود آب و غذاست، میل عمیق انسان به جاودانگی و سرمایه‌های معنوی او نیز گواه ضرورت جهان آخرت است.`
+      },
+      {
+        id: `q12`,
+        stage: 3,
+        difficulty: `medium`,
+        type: `tf`,
+        prompt: `اگر انسانی پس از شکوفا کردن استعدادهای ارزشمند خود تنها به خاک تبدیل شود و هیچ معادی در کار نباشد، باز هم آمدن و رفتن او از خاک به خاک کاملاً با حکمت الهی سازگار است.`,
+        correctBool: false,
+        explanation: `نادرست است. کتاب درسی تصریح می‌کند: «ما که از همان ابتدا خاک بودیم، پس دلیل این آمدن و رفتن چه بود؟ آیا بر این اساس، آفرینش انسان و جهان بی‌هدف و عبث نخواهد بود؟» بنابراین نبود معاد با حکمت الهی در تضاد است.`
+      },
+      {
+        id: `q13`,
+        stage: 3,
+        difficulty: `hard`,
+        type: `riddle`,
+        prompt: `معمای بذر و بهار: باغبان حکیمی سال‌ها برای پرورش بذرهای نادر و درختان پربار زحمت می‌کشد و انواع سرمایه‌ها را در وجود آن نهال‌ها قرار می‌دهد؛ اما ناگهان پیش از رسیدن فصل میوه، همه را یکجا نابود می‌کند تا فقط خاکستر بماند! این داستان چرا فرضیهٔ «نبودن معاد» را زیر سؤال می‌برد؟`,
+        hint: `«نهال‌ها و بذرها» را با «استعدادها و سرمایه‌های وجود انسان» مقایسه کنید.`,
+        options: [
+          `زیرا آفریدن این همه سرمایه و استعداد والا در انسان که سرانجامش فقط خاک شدن و نابودی باشد، با صفت حکمت پروردگار ناسازگار و عبث است`,
+          `زیرا باغبان‌ها هرگز درختان خود را در فصل بهار هرس نمی‌کنند`,
+          `زیرا خاکستر درختان برای حاصلخیزی زمین‌های دیگر کافی نیست`,
+          `زیرا استعدادهای انسان تنها در دوران کودکی فعال هستند`
+        ],
+        correctIndex: 0,
+        explanation: `خدای حکیم سرمایه‌های شگرف عقل، فطرت، اراده و میل به کمال را در انسان قرار داده است؛ اگر مقصدی فراتر از این عمر کوتاه نباشد، این آفرینش بزرگ بی‌هدف و باطل خواهد بود که از خدای حکیم محال است.`
+      },
+      {
+        id: `q14`,
+        stage: 3,
+        difficulty: `hard`,
+        type: `descriptive`,
+        prompt: `رابطهٔ میان «آفرینش استعدادها و سرمایه‌های مختلف در وجود انسان» و «ضرورت معاد» را بر اساس برهان حکمت الهی توضیح دهید.`,
+        keywords: [`حکمت`, `عبث`, `بیهوده`, `خاک`, `استعداد`, `سرمایه`, `جاودانگی`, `نیاز`, `پاسخ`, `هدف`],
+        modelAnswer: `خداوند حکیم است و کاری بیهوده انجام نمی‌دهد؛ برای هر نیاز و تمایلی در مخلوقات، پاسخ متناسب آن را آفریده است. در وجود انسان سرمایه‌ها، استعدادهای والا و میل به جاودانگی نهاده شده که در عمر کوتاه دنیا به شکوفایی کامل نمی‌رسند. اگر معادی نباشد، آفریدن این همه سرمایه برای بازگشت به خاک، عبث و بی‌هدف خواهد بود.`
+      },
+
+      // STAGE 4
+      {
+        id: `q15`,
+        stage: 4,
+        difficulty: `medium`,
+        type: `conceptual`,
+        verseRef: `سوره ص، آیه ۲۸`,
+        verseArabic: `أَمْ نَجْعَلُ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ كَالْمُفْسِدِينَ فِي الْأَرْضِ أَمْ نَجْعَلُ الْمُتَّقِينَ كَالْفُجَّارِ`,
+        verseTranslation: `آیا کسانی را که ایمان آورده و کارهای شایسته انجام داده‌اند همچون مفسدان در زمین قرار می‌دهیم، یا پرهیزکاران را همانند بدکاران می‌گردانیم؟`,
+        prompt: `در این آیه چه کسانی با یکدیگر مقایسه شده‌اند و پیامد انکار معاد از منظر این آیه چیست؟`,
+        options: [
+          `مؤمنان نیکوکار با مفسدان و پرهیزکاران با بدکاران مقایسه شده‌اند؛ نبود معاد یعنی یکسان شدن سرنوشت هر دو گروه و نقض عدل الهی`,
+          `ثروتمندان با نیازمندان مقایسه شده‌اند؛ نبود معاد باعث افزایش فقر می‌شود`,
+          `ساکنان زمین با ساکنان آسمان مقایسه شده‌اند`,
+          `انسان‌های خردمند با افرادی که تجربه سفر نداشته‌اند مقایسه شده‌اند`
+        ],
+        correctIndex: 0,
+        explanation: `این آیه با استفهام انکاری می‌فرماید هرگز مؤمنان صالح و متقین با مفسدان و فاجران برابر نیستند. چون در این دنیا بسیاری از این دو گروه به جزای کامل خود نمی‌رسند، عدل الهی وجود معاد را ضروری می‌سازد.`
+      },
+      {
+        id: `q16`,
+        stage: 4,
+        difficulty: `easy`,
+        type: `mc`,
+        prompt: `بر اساس درس چهارم، دو دلیل اصلی که نشان می‌دهد زندگی دنیا امکان تحقق کامل «وعدهٔ عدل الهی» را نمی‌دهد کدام‌اند؟`,
+        options: [
+          `۱) مرگ بسیاری پیش از رسیدن به پاداش یا کیفر کامل، ۲) نداشتن ظرفیت دنیا برای جزا و پاداش کامل برخی اعمال بزرگ`,
+          `۱) نبود دادگاه در دوران قدیم، ۲) اختلاف زبان و فرهنگ ملت‌ها`,
+          `۱) کوتاهی عمر درختان، ۲) کمبود منابع طبیعی روی کرهٔ زمین`,
+          `۱) فراموشی حافظه انسان‌ها، ۲) نبود ثبت‌کنندگان اعمال در دنیا`
+        ],
+        correctIndex: 0,
+        explanation: `اولاً بسیاری از نیکوکاران و جنایتکاران پیش از دریافت جزا و پاداش کامل چشم از دنیا می‌بندند؛ ثانیاً این جهان ظرفیت پاداش فداکاری بزرگی مانند شهادت یا کیفر ستم به صدها هزار انسان بی‌گناه را ندارد.`
+      },
+      {
+        id: `q17`,
+        stage: 4,
+        difficulty: `medium`,
+        type: `match`,
+        prompt: `مفاهیم بخش «عدل الهی» و «آثار اعتقاد به معاد» را به توضیح متناظرشان متصل کنید.`,
+        pairs: [
+          { right: `نارسایی اول دنیا در تحقق عدل`, left: `مرگ انسان پیش از دریافت کامل پاداش یا سزا` },
+          { right: `نارسایی دوم دنیا (فقدان ظرفیت)`, left: `ناتوانی دنیا در پاداش شهادت یا کیفر قتل‌عام هزاران نفر` },
+          { right: `باز شدن پنجرهٔ جاودانگی`, left: `از میان رفتن بن‌بست فنا و بی‌اجر نماندن هیچ عمل نیکی` },
+          { right: `افزایش تاب‌آوری در مسیر حق`, left: `کاهش دلبستگی به مسیر دنیا و استقامت در برابر سختی‌ها` }
+        ],
+        explanation: `شناخت نارسایی‌های دنیا در تحقق عدل، ضرورت معاد را اثبات می‌کند و باور به جاودانگی به انسان امید، دلگرمی به دادخواهی الهی و تاب‌آوری بالا می‌بخشد.`
+      },
+      {
+        id: `q18`,
+        stage: 4,
+        difficulty: `medium`,
+        type: `tf`,
+        prompt: `اعدام یک جنایتکار که صدها هزار انسان بی‌گناه را به شهادت رسانده و هزاران نفر را شیمیایی و معلول کرده است، در همین دنیا با جرم او کاملاً برابری می‌کند و مجازات واقعی محسوب می‌شود.`,
+        correctBool: false,
+        explanation: `نادرست است. کتاب درسی صریحاً با مثال صدام و حامیانش نشان می‌دهد که اعدام یک فرد به هیچ وجه با قتل‌عام و شیمیایی کردن صدها هزار انسان بی‌گناه برابری نمی‌کند و ظرفیت کیفر واقعی فقط در دادگاه عدل الهی در آخرت وجود دارد.`
+      },
+      {
+        id: `q19`,
+        stage: 4,
+        difficulty: `hard`,
+        type: `conceptual`,
+        verseRef: `سوره ص، آیه ۲۹`,
+        verseArabic: `كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ`,
+        verseTranslation: `کتابی پربرکت است که بر تو نازل کردیم تا در آیات آن تدبّر کنند و خردمندان پند گیرند.`,
+        prompt: `با توجه به جایگاه این آیه بلافاصله پس از آیات حکمت و عدل الهی در سوره ص، ارتباط «تدبّر خردمندان در قرآن» با «آینده روشن» چیست؟`,
+        options: [
+          `خردمندان با اندیشیدن در آیات قرآن حقیقت مقصد و معاد را درمی‌یابند، از خواب غفلت بیدار می‌شوند و آیندهٔ روشن خود را با عمل صالح می‌سازند`,
+          `تدبّر در آیات فقط برای دانستن قواعد ادبی زبان عربی بدون نیاز به تغییر رفتار است`,
+          `کتاب آسمانی صرفاً برای کسانی نازل شده که هیچ سوالی دربارهٔ معاد ندارند`,
+          `پند گرفتن خردمندان به معنای دوری گزیدن از تلاش و خدمت در دنیاست`
+        ],
+        correctIndex: 0,
+        explanation: `پس از طرح برهان‌های حکمت و عدل الهی در آیات ۲۷ و ۲۸، آیه ۲۹ بیان می‌کند که غایت نزول این کتاب پربرکت «تدبّر در آیات» و «پندگیری خردمندان (اولوالألباب)» است تا در مسیر رستگاری گام بردارند.`
+      },
+      {
+        id: `q20`,
+        stage: 4,
+        difficulty: `hard`,
+        type: `descriptive`,
+        prompt: `برخی کارهای نیک و گناهان بزرگ را که در این دنیا قابل پاداش و مجازات کامل نیستند نام ببرید و توضیح دهید اعتقاد به معاد چگونه «پنجرهٔ جاودانگی» را به روی انسان می‌گشاید؟`,
+        keywords: [`شهادت`, `قتل`, `ظلم`, `مظلوم`, `ظرفیت`, `امید`, `پاداش`, `کیفر`, `عدل`, `جاودانگی`, `خدمت`],
+        modelAnswer: `کارهایی مانند شهادت در راه خدا، فداکاری و خدمت خالصانه به محرومان، یا جنایت‌هایی مانند کشتار جمعی، ستم به نسل‌ها و شیمیایی کردن انسان‌ها در این دنیا پاداش و مجازات کامل ندارند. اعتقاد به معاد پنجرهٔ جاودانگی را باز می‌کند، اطمینان می‌دهد هیچ خدمت و غم‌زدایی‌ای بی‌اجر نمی‌ماند و حق هر مظلومی ستانده می‌شود؛ همین باور امید و تاب‌آوری را در انسان زنده نگه می‌دارد.`
+      },
+
+      // STAGE 5
+      {
+        id: `q21`,
+        stage: 5,
+        difficulty: `easy`,
+        type: `mc`,
+        prompt: `در بخش «پاسخ سؤالات شما» دربارهٔ شبههٔ «چه کسی از آن جهان برگشته که خبر آورده باشد؟»، نویسندگان کتاب از چه تمثیلی برای تبیین وظیفهٔ عاقلانه انسان استفاده کرده‌اند؟`,
+        options: [
+          `راننده‌ای که پیش از سفر توصیه‌های پلیس درباره خطرات جاده و همراه داشتن تجهیزات ضروری (زنجیر چرخ، جک و...) را جدی می‌گیرد`,
+          `کاپیتان کشتی که بدون نقشه در اقیانوس حرکت می‌کند`,
+          `دانش‌آموزی که بدون مرور کتاب به جلسه امتحان می‌رود`,
+          `معماری که بنا را بر زمین سست می‌سازد`
+        ],
+        correctIndex: 0,
+        explanation: `تمثیل راننده و پلیس راهنمایی نشان می‌دهد فرد عاقل نسبت به هشدارهای کارشناسان دلسوز (و در درجه بالاتر، پیامبران الهی) بی‌تفاوت نمی‌ماند و حتی با فرض احتمال هم تجهیزات سفر را برمی‌دارد تا در میانه راه درمانده نشود.`
+      },
+      {
+        id: `q22`,
+        stage: 5,
+        difficulty: `medium`,
+        type: `mc`,
+        prompt: `در گفت‌وگوی امام رضا (ع) با یکی از منکران معاد (احتجاج طبرسی)، نتیجهٔ مقایسهٔ «باورمندان به معاد» و «منکران معاد» در دو فرضِ بودن و نبودن قیامت چیست؟`,
+        options: [
+          `اگر معادی نباشد هر دو گروه یکسان‌اند و مؤمنان زیانی نکرده‌اند، اما اگر معاد حق باشد (که هست)، مؤمنان سعادتمند و منکران زیان‌کار و هلاک می‌شوند`,
+          `اگر معادی نباشد مؤمنان بیش از منکران ضرر دیده‌اند`,
+          `در فرض وجود معاد، هر دو گروه با هم به سعادت می‌رسند`,
+          `امام رضا (ع) فرمودند تنها زمانی به معاد ایمان بیاورید که کسی از آخرت برگردد`
+        ],
+        correctIndex: 0,
+        explanation: `امام رضا (ع) با منطقی روشن می‌فرمایند نماز، روزه، عقیده و ایمان هیچ ضرری به انسان نمی‌رساند؛ پس در فرض محالِ نبود قیامت، ما و شما برابر هستیم، اما چون قیامت حق است، ما رستگار و منکران هلاک می‌شوند.`
+      },
+      {
+        id: `q23`,
+        stage: 5,
+        difficulty: `medium`,
+        type: `tf`,
+        prompt: `شرط عقل حکم می‌کند که انسان تنها دربارهٔ حوادثی پیش‌بینی و آمادگی داشته باشد که صددرصد وقوعشان با چشم دیده شده باشد، نه حوادث احتمالی یا خبر داده‌شده از سوی پیامبران.`,
+        correctBool: false,
+        explanation: `نادرست است. در درس چهارم تأکید شده که شرط عقل آن است که انسان نسبت به حوادث مهم، حتی اگر احتمال کمی برای رخ دادنشان باشد، پیش‌بینی لازم را بکند؛ چه رسد به قیامت که با دلایل عقلی و قرآنی حتمی است.`
+      },
+      {
+        id: `q24`,
+        stage: 5,
+        difficulty: `hard`,
+        type: `riddle`,
+        prompt: `معمای دو راننده در گردنهٔ برفی: رانندهٔ «الف» با شنیدن هشدار پلیس راهنمایی، زنجیر چرخ، جک، چرخ اضافه و چراغ سیار برمی‌دارد. رانندهٔ «ب» هشدارها را مسخره می‌کند و خالی می‌رود. اگر گردنه برفی نباشد وضع «الف» چیست و اگر برف و کولاک شدید باشد وضع «ب» چیست؟ معادل این دو حالت در زندگی دینی کدام است؟`,
+        hint: `این معما را با عبارت «فروختن زندگی ابدی به هفتاد سال عمر دنیوی» در متن درس تطبیق دهید.`,
+        options: [
+          `در نبود خطر، «الف» هیچ زیانی نکرده، اما در کولاک «ب» در جاده می‌ماند؛ دقیقاً مانند کسی که با بی‌اعتنایی به پیامبران، زندگی ابدی را به هفتاد سال عمر دنیوی بفروشد`,
+          `در نبود خطر، «الف» تمام سرمایهٔ سفرش را از دست داده است`,
+          `در کولاک شدید هر دو راننده به طور مساوی آسیب می‌بینند`,
+          `راننده «ب» به خاطر سبک‌تر بودن خودرو همیشه برندهٔ نهایی جاده است`
+        ],
+        correctIndex: 0,
+        explanation: `رانندهٔ محتاط حتی اگر نیازی به وسایل پیش نیاید ضرری نکرده است، اما رانندهٔ بی‌اعتنا با رسیدن بحران راهی برای نجات ندارد. انسان مؤمن نیز با نماز، روزه و دوری از محرمات زیان‌بار، در دنیا هم سود برده و در آخرت جاودانه سعادتمند می‌شود.`
+      },
+      {
+        id: `q25`,
+        stage: 5,
+        difficulty: `medium`,
+        type: `match`,
+        prompt: `عبارات و آموزه‌های بخش‌های پایانی درس چهارم را به پیام اصلی هر یک در سمت چپ متصل کنید.`,
+        pairs: [
+          { right: `کلام حضرت علی (ع) دربارهٔ مردگان`, left: `هشدار نسبت به خواب غفلتِ خواستاران بهشت و فراریان از آتش` },
+          { right: `احتجاج امام رضا (ع) با منکر معاد`, left: `اثبات برتری منطقی و بی‌زیان بودن ایمان حتی در فرض شک` },
+          { right: `پرهیز از مسکرات و مواد مخدر`, left: `دستورهایی که خودداری از آنها به سود سلامت خود انسان است` },
+          { right: `فروختن ابدیت به ۷۰ سال دنیا`, left: `خسارت عظیم بی‌توجهی به هشدارهای پیامبران الهی` }
+        ],
+        explanation: `هر یک از این چهار بند یکی از پیام‌های کلیدی «پاسخ سؤالات شما» و «بیشتر بدانیم» درس چهارم را به درستی نمایندگی می‌کند.`
+      },
+      {
+        id: `q26`,
+        stage: 5,
+        difficulty: `hard`,
+        type: `descriptive`,
+        prompt: `اگر در بحث وجود معاد، دلیلی جز خبر پیامبران الهی نداشتید، آیا آن را می‌پذیرفتید و خود را برای آخرت آماده می‌کردید؟ با تکیه بر عقل و حدیث امام رضا (ع) استدلال کنید.`,
+        keywords: [`عقل`, `احتیاط`, `احتمال`, `ضرر`, `زیان`, `رستگاری`, `ابدی`, `امام رضا`, `پیامبران`, `صادق`, `اعتماد`],
+        modelAnswer: `بله؛ اولاً پیامبران انسان‌هایی صادق، امین و مورد تأیید معجزات الهی‌اند و سخن آنان معتبر است؛ ثانیاً بر اساس شرط عقل و منطق استدلال امام رضا (ع)، حتی با احتمال وقوع چنین حادثهٔ بزرگی، آمادگی و عمل به دستورات الهی هیچ ضرری برای انسان ندارد، اما بی‌اعتنایی به آن خطر هلاکت و از دست دادن زندگی جاوید را به همراه دارد.`
+      }
+    ];
+
+    const BADGES = [
+      { id: `b_first`, title: `آغازگر راه روشن`, desc: `ثبت نام و پاسخ به نخستین پرسش درس چهارم`, icon: `sparkles` },
+      { id: `b_quran`, title: `تدبّرگر آیات`, desc: `پاسخ صحیح به دست‌کم ۴ پرسش مفهومی آیه‌محور`, icon: `book-open` },
+      { id: `b_wisdom`, title: `حکمت‌شناس`, desc: `تکمیل تمام پرسش‌های مرحلهٔ حکمت الهی (مرحله ۳)`, icon: `lightbulb` },
+      { id: `b_justice`, title: `عدالت‌جو`, desc: `تکمیل مرحلهٔ عدل الهی و آثار جاودانگی (مرحله ۴)`, icon: `scale` },
+      { id: `b_riddle`, title: `معماگشا`, desc: `حل صحیح همهٔ پرسش‌های معمایی درس`, icon: `puzzle` },
+      { id: `b_writer`, title: `قلمِ اندیشه‌ورز`, desc: `پاسخ‌گویی به دست‌کم ۲ پرسش تشریحی اندیشه و تحقیق`, icon: `pen-tool` },
+      { id: `b_streak`, title: `سریع و دقیق`, desc: `ثبت زنجیرهٔ ۳ پاسخ صحیح پیاپی`, icon: `zap` },
+      { id: `b_champion`, title: `قهرمان آینده روشن`, desc: `تکمیل تمام ۲۶ پرسش درس چهارم`, icon: `crown` }
+    ];
+
+    const BENCHMARK_PEERS = [
+      { name: `زهرا محمدی (تراز نمونه)`, score: 410, accuracy: 96, completed: 24, isBenchmark: true },
+      { name: `امیرحسین رضایی (تراز نمونه)`, score: 325, accuracy: 88, completed: 20, isBenchmark: true },
+      { name: `فاطمه کریمی (تراز نمونه)`, score: 215, accuracy: 82, completed: 14, isBenchmark: true },
+      { name: `محمدطاها حسینی (تراز نمونه)`, score: 120, accuracy: 75, completed: 8, isBenchmark: true }
+    ];
+
+    const TYPE_LABELS = {
+      mc: `چهارگزینه‌ای`,
+      tf: `درست و نادرست`,
+      match: `جورکردنی تعاملی`,
+      riddle: `معمایی و استدلالی`,
+      conceptual: `مفهومی آیه‌محور`,
+      descriptive: `تشریحی`
+    };
+
+    const DIFF_LABELS = {
+      easy: `آسان`,
+      medium: `متوسط`,
+      hard: `دشوار`
+    };
+
+    const DIFF_POINTS = {
+      easy: 15,
+      medium: 20,
+      hard: 30
+    };
+
+    const PERSIAN_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    /* Persistent App State */
+    let appState = {
+      studentName: ``,
+      answeredQuestions: {},
+      unlockedBadges: [],
+      streak: 0,
+      bestStreak: 0,
+      studiedVerses: [],
+      timerMode: `timed`,
+      soundEnabled: true
+    };
+
+    /* Ephemeral Session State */
+    let currentView = `play`;
+    let sessionQueue = [];
+    let sessionIndex = 0;
+    let timerSeconds = 60;
+    let timerInterval = null;
+    let timerPaused = false;
+    let questionStartTs = 0;
+    let currentQuestionAnswered = false;
+    let matchState = {
+      shuffledLeft: [],
+      selectedRightIdx: null,
+      pairsMap: {} // rightIdx -> leftDisplayIdx
+    };
+    let masteryChartInstance = null;
+    let audioCtx = null;
+
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function playFeedbackTone(kind) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (kind === `success`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.12);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        }
+      } catch (e) {
+        // Audio optional
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in non-host environments
+      }
+    }
+
+    function computeStats() {
+      const entries = Object.values(appState.answeredQuestions);
+      const totalSolved = entries.length;
+      const correctCount = entries.filter(e => e.isCorrect).length;
+      const totalScore = entries.reduce((sum, e) => sum + (e.scoreEarned || 0), 0);
+      const accuracy = totalSolved > 0 ? Math.round((correctCount / totalSolved) * 100) : 0;
+      const progressPct = Math.round((totalSolved / QUESTIONS.length) * 100);
+      const avgTime = totalSolved > 0
+        ? Math.round(entries.reduce((s, e) => s + (e.timeSpent || 0), 0) / totalSolved)
+        : 0;
+
+      let rankTitle = `جویندهٔ حقیقت`;
+      if (totalScore >= 450) rankTitle = `خردمندِ رستگار`;
+      else if (totalScore >= 300) rankTitle = `حکیم آینده‌نگر`;
+      else if (totalScore >= 160) rankTitle = `اندیشه‌ورز آگاه`;
+      else if (totalScore >= 50) rankTitle = `رهرو روشن‌بین`;
+
+      return { totalSolved, correctCount, totalScore, accuracy, progressPct, avgTime, rankTitle };
+    }
+
+    function evaluateBadges() {
+      const aq = appState.answeredQuestions;
+      const entries = Object.entries(aq);
+      const unlocked = new Set(appState.unlockedBadges || []);
+
+      if (entries.length >= 1) unlocked.add(`b_first`);
+
+      const quranCorrect = entries.filter(([id, val]) => {
+        const q = QUESTIONS.find(item => item.id === id);
+        return q && q.type === `conceptual` && val.isCorrect;
+      }).length;
+      if (quranCorrect >= 4) unlocked.add(`b_quran`);
+
+      const stage3Qs = QUESTIONS.filter(q => q.stage === 3);
+      if (stage3Qs.every(q => aq[q.id])) unlocked.add(`b_wisdom`);
+
+      const stage4Qs = QUESTIONS.filter(q => q.stage === 4);
+      if (stage4Qs.every(q => aq[q.id])) unlocked.add(`b_justice`);
+
+      const riddleQs = QUESTIONS.filter(q => q.type === `riddle`);
+      if (riddleQs.every(q => aq[q.id] && aq[q.id].isCorrect)) unlocked.add(`b_riddle`);
+
+      const descCount = entries.filter(([id]) => {
+        const q = QUESTIONS.find(item => item.id === id);
+        return q && q.type === `descriptive`;
+      }).length;
+      if (descCount >= 2) unlocked.add(`b_writer`);
+
+      if (appState.bestStreak >= 3) unlocked.add(`b_streak`);
+      if (entries.length === QUESTIONS.length) unlocked.add(`b_champion`);
+
+      appState.unlockedBadges = Array.from(unlocked);
+    }
+
+    function updateAllUI() {
+      evaluateBadges();
+      const stats = computeStats();
+
+      const kpiScore = document.getElementById(`kpi-score`);
+      const kpiRank = document.getElementById(`kpi-rank`);
+      const kpiProgress = document.getElementById(`kpi-progress`);
+      const kpiProgressSub = document.getElementById(`kpi-progress-sub`);
+      const kpiAccuracy = document.getElementById(`kpi-accuracy`);
+      const kpiStreak = document.getElementById(`kpi-streak`);
+      const kpiBadges = document.getElementById(`kpi-badges`);
+
+      if (kpiScore) kpiScore.textContent = toPersianDigits(stats.totalScore);
+      if (kpiRank) kpiRank.textContent = `رتبه علمی: ` + stats.rankTitle;
+      if (kpiProgress) kpiProgress.textContent = toPersianDigits(stats.progressPct) + `٪`;
+      if (kpiProgressSub) {
+        kpiProgressSub.textContent = toPersianDigits(stats.totalSolved) + ` از ` + toPersianDigits(QUESTIONS.length) + ` پرسش حل‌شده`;
+      }
+      if (kpiAccuracy) kpiAccuracy.textContent = toPersianDigits(stats.accuracy) + `٪`;
+      if (kpiStreak) kpiStreak.textContent = `بهترین زنجیره پاسخ صحیح: ` + toPersianDigits(appState.bestStreak);
+      if (kpiBadges) kpiBadges.textContent = toPersianDigits(appState.unlockedBadges.length) + ` / ` + toPersianDigits(BADGES.length);
+
+      const statusLine = document.getElementById(`student-status-line`);
+      if (statusLine) {
+        if (appState.studentName && appState.studentName.trim()) {
+          statusLine.innerHTML = `<span>دانش‌آموز فعال: <strong>${escapeHtml(appState.studentName)}</strong> — در کارنامه ثبت شد</span>`;
+        } else {
+          statusLine.innerHTML = `<span>نام و نام خانوادگی خود را وارد و «ثبت نام» را کلیک کنید.</span>`;
+        }
+      }
+
+      const soundLabel = document.getElementById(`sound-toggle-label`);
+      if (soundLabel) {
+        soundLabel.textContent = appState.soundEnabled ? `صدای بازخورد: روشن` : `صدای بازخورد: خاموش`;
+      }
+
+      renderStagesGrid();
+      renderStudyVerses();
+      renderBadgesGrid();
+      renderLeaderboard();
+      renderReportCard();
+      updateFilterPreview();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function handleStudentNameKey(event) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        saveStudentName();
+      }
+    }
+
+    function saveStudentName() {
+      const inp = document.getElementById(`student-name-input`);
+      const statusLine = document.getElementById(`student-status-line`);
+      if (!inp) return;
+      const cleaned = inp.value.trim();
+      if (!cleaned) {
+        if (statusLine) {
+          statusLine.innerHTML = `<span style="color:var(--error);">لطفاً پیش از ثبت، نام و نام خانوادگی خود را بنویسید.</span>`;
+        }
+        inp.focus();
+        return;
+      }
+      appState.studentName = cleaned;
+      persistState();
+      updateAllUI();
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      persistState();
+      updateAllUI();
+    }
+
+    function onTimerModeChange() {
+      const sel = document.getElementById(`filter-timer`);
+      if (!sel) return;
+      appState.timerMode = sel.value;
+      persistState();
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      const views = [`play`, `guide`, `badges`, `report`];
+      views.forEach(v => {
+        const panel = document.getElementById(`view-` + v);
+        const btn = document.getElementById(`nav-btn-` + v);
+        if (panel) panel.classList.toggle(`is-active`, v === viewName);
+        if (btn) btn.classList.toggle(`is-active`, v === viewName);
+      });
+      if (viewName === `report`) {
+        renderMasteryChart();
+      }
+    }
+
+    function getFilteredQuestions() {
+      const stg = (document.getElementById(`filter-stage`) || {}).value || `all`;
+      const diff = (document.getElementById(`filter-difficulty`) || {}).value || `all`;
+      const typ = (document.getElementById(`filter-type`) || {}).value || `all`;
+
+      return QUESTIONS.filter(q => {
+        if (stg !== `all` && String(q.stage) !== stg) return false;
+        if (diff !== `all` && q.difficulty !== diff) return false;
+        if (typ !== `all` && q.type !== typ) return false;
+        return true;
+      });
+    }
+
+    function updateFilterPreview() {
+      const matched = getFilteredQuestions();
+      const labelEl = document.getElementById(`filter-count-label`);
+      const msgEl = document.getElementById(`filter-message`);
+      const startBtn = document.getElementById(`btn-start-filtered`);
+
+      if (labelEl) {
+        labelEl.textContent = matched.length > 0
+          ? toPersianDigits(matched.length) + ` پرسش منطبق با فیلتر شما آمادهٔ بازی است.`
+          : `هیچ پرسشی دقیقاً با هر سه فیلتر هم‌زمان یافت نشد.`;
+      }
+      if (msgEl) {
+        msgEl.textContent = matched.length > 0
+          ? `با زدن «شروع چالش انتخابی»، پرسش‌ها با بازخورد هوشمند و پاسخ تشریحی آغاز می‌شوند.`
+          : `برای مشاهده پرسش‌ها، یکی از فیلترهای سطح یا نوع بازی را روی «همه» قرار دهید.`;
+      }
+      if (startBtn) {
+        startBtn.disabled = matched.length === 0;
+      }
+    }
+
+    function renderStagesGrid() {
+      const grid = document.getElementById(`stages-grid`);
+      if (!grid) return;
+
+      const html = STAGES.map(stage => {
+        const qs = QUESTIONS.filter(q => q.stage === stage.id);
+        const solved = qs.filter(q => appState.answeredQuestions[q.id]).length;
+        const correct = qs.filter(q => appState.answeredQuestions[q.id] && appState.answeredQuestions[q.id].isCorrect).length;
+        const pct = Math.round((solved / qs.length) * 100);
+        const isDone = solved === qs.length;
+
+        return `
+          <div class="stage-card-wrap">
+            <article class="stage-card ${isDone ? `is-complete` : ``}">
+              <div class="stage-top">
+                <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                  <span class="stage-num">${toPersianDigits(stage.id)}</span>
+                  <h3 class="stage-title">${escapeHtml(stage.title)}</h3>
+                </div>
+                <span class="badge-brass">${toPersianDigits(solved)} / ${toPersianDigits(qs.length)}</span>
+              </div>
+              <p class="stage-desc">${escapeHtml(stage.desc)}</p>
+              <div class="progress-track" aria-label="پیشرفت مرحله">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+              <div class="stage-footer">
+                <span style="font-size:0.84rem; font-weight:700; color:var(--on-surface-variant);">
+                  پاسخ صحیح: ${toPersianDigits(correct)} از ${toPersianDigits(qs.length)}
+                </span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="startStageGame(${stage.id})">
+                  ${isDone ? `مرور مرحله` : `شروع مرحله`}
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+
+      grid.innerHTML = html;
+    }
+
+    function startStageGame(stageId) {
+      const stageSel = document.getElementById(`filter-stage`);
+      const diffSel = document.getElementById(`filter-difficulty`);
+      const typeSel = document.getElementById(`filter-type`);
+      if (stageSel) stageSel.value = String(stageId);
+      if (diffSel) diffSel.value = `all`;
+      if (typeSel) typeSel.value = `all`;
+      updateFilterPreview();
+      const qs = QUESTIONS.filter(q => q.stage === stageId);
+      launchGameSession(qs);
+    }
+
+    function startFilteredGame() {
+      const qs = getFilteredQuestions();
+      if (qs.length === 0) return;
+      launchGameSession(qs);
+    }
+
+    function startWeaknessReview() {
+      const weak = QUESTIONS.filter(q => {
+        const rec = appState.answeredQuestions[q.id];
+        return !rec || !rec.isCorrect;
+      });
+      const msgEl = document.getElementById(`filter-message`);
+      if (weak.length === 0) {
+        if (msgEl) {
+          msgEl.innerHTML = `<strong style="color:var(--tertiary);">عالی است! شما به تمام ۲۶ پرسش درس چهارم پاسخ صحیح داده‌اید. می‌توانید مراحل را برای مرور دوباره اجرا کنید.</strong>`;
+        }
+        return;
+      }
+      launchGameSession(weak);
+    }
+
+    function launchGameSession(queue) {
+      sessionQueue = queue.slice();
+      sessionIndex = 0;
+      const arena = document.getElementById(`game-arena`);
+      if (arena) {
+        arena.style.display = `grid`;
+        arena.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      renderCurrentQuestion();
+    }
+
+    function closeGameArena() {
+      stopTimer();
+      const arena = document.getElementById(`game-arena`);
+      if (arena) arena.style.display = `none`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerPaused = false;
+      questionStartTs = Date.now();
+      const pauseBtn = document.getElementById(`timer-pause-btn`);
+      const timerWidget = document.getElementById(`timer-widget`);
+      const barWrap = document.getElementById(`timer-bar-wrap`);
+      const barFill = document.getElementById(`timer-bar-fill`);
+      const display = document.getElementById(`timer-display`);
+
+      if (appState.timerMode === `untimed`) {
+        if (pauseBtn) pauseBtn.style.display = `none`;
+        if (barWrap) barWrap.style.display = `none`;
+        if (timerWidget) timerWidget.classList.remove(`is-urgent`);
+        if (display) display.textContent = `تدبّر آزاد`;
+        return;
+      }
+
+      if (pauseBtn) {
+        pauseBtn.style.display = `inline-flex`;
+        pauseBtn.textContent = `توقف زمان`;
+      }
+      if (barWrap) barWrap.style.display = `block`;
+      timerSeconds = 60;
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (timerPaused || currentQuestionAnswered) return;
+        timerSeconds -= 1;
+        updateTimerDisplay();
+        if (timerSeconds <= 0) {
+          stopTimer();
+          handleTimeExpired();
+        }
+      }, 1000);
+
+      function updateTimerDisplay() {
+        if (display) {
+          const mm = String(Math.floor(Math.max(0, timerSeconds) / 60)).padStart(2, `0`);
+          const ss = String(Math.max(0, timerSeconds) % 60).padStart(2, `0`);
+          display.textContent = toPersianDigits(mm + `:` + ss);
+        }
+        if (barFill) {
+          barFill.style.width = Math.max(0, Math.round((timerSeconds / 60) * 100)) + `%`;
+        }
+        if (timerWidget) {
+          timerWidget.classList.toggle(`is-urgent`, timerSeconds <= 12);
+        }
+      }
+    }
+
+    function toggleTimerPause() {
+      if (appState.timerMode === `untimed` || currentQuestionAnswered) return;
+      timerPaused = !timerPaused;
+      const pauseBtn = document.getElementById(`timer-pause-btn`);
+      if (pauseBtn) pauseBtn.textContent = timerPaused ? `ادامه زمان` : `توقف زمان`;
+    }
+
+    function handleTimeExpired() {
+      if (currentQuestionAnswered) return;
+      const q = sessionQueue[sessionIndex];
+      if (!q) return;
+      recordAnswer(q, false, 60, `پایان زمان پاسخ‌گویی`, `زمان ۶۰ ثانیه‌ای این پرسش به پایان رسید. نگران نباشید؛ پاسخ تشریحی جامع را در پایین بخوانید.`);
+    }
+
+    function shuffleCopy(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function renderCurrentQuestion() {
+      const q = sessionQueue[sessionIndex];
+      if (!q) {
+        renderSessionSummary();
+        return;
+      }
+
+      currentQuestionAnswered = false;
+      const stageObj = STAGES.find(s => s.id === q.stage);
+
+      const stgBadge = document.getElementById(`arena-stage-badge`);
+      const typeBadge = document.getElementById(`arena-type-badge`);
+      const diffBadge = document.getElementById(`arena-diff-badge`);
+      const progText = document.getElementById(`arena-progress-text`);
+      const qContainer = document.getElementById(`question-container`);
+      const fbContainer = document.getElementById(`feedback-container`);
+
+      if (stgBadge) stgBadge.textContent = `مرحله ${toPersianDigits(q.stage)}: ${stageObj ? stageObj.shortName : ``}`;
+      if (typeBadge) typeBadge.textContent = TYPE_LABELS[q.type] || q.type;
+      if (diffBadge) diffBadge.textContent = `سطح: ${DIFF_LABELS[q.difficulty] || q.difficulty}`;
+      if (progText) progText.textContent = `پرسش ${toPersianDigits(sessionIndex + 1)} از ${toPersianDigits(sessionQueue.length)}`;
+      if (fbContainer) {
+        fbContainer.style.display = `none`;
+        fbContainer.innerHTML = ``;
+      }
+
+      let html = ``;
+
+      /* Mandatory Rule #5: Verse Arabic FIRST, Persian Translation SECOND, Question THIRD */
+      if (q.verseArabic) {
+        html += `
+          <div class="quran-block">
+            <div class="quran-label">
+              <span>متن آیه شریفه (${escapeHtml(q.verseRef)})</span>
+              <span class="badge-brass">تدبّر در قرآن کریم</span>
+            </div>
+            <p class="quran-arabic" lang="ar" dir="rtl">${escapeHtml(q.verseArabic)}</p>
+            <div class="quran-translation-box">
+              <strong>ترجمه فارسی آیه:</strong> ${escapeHtml(q.verseTranslation)}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `<p class="question-stem">${escapeHtml(q.prompt)}</p>`;
+
+      if (q.type === `riddle` && q.hint) {
+        html += `
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleRiddleHint()">
+              <i data-lucide="lightbulb" width="15" height="15" aria-hidden="true"></i>
+              نمایش سرنخ معما
+            </button>
+            <div id="riddle-hint-box" class="hint-box" style="display:none; margin-top:var(--space-sm);">
+              <strong>سرنخ:</strong> ${escapeHtml(q.hint)}
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.type === `mc` || q.type === `conceptual` || q.type === `riddle`) {
+        html += `<div class="options-grid" id="options-grid">`;
+        q.options.forEach((opt, idx) => {
+          html += `
+            <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="submitChoice(${idx})">
+              <span class="opt-letter">${PERSIAN_LETTERS[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === `tf`) {
+        html += `
+          <div class="options-grid" id="options-grid">
+            <button type="button" class="option-btn" id="tf-btn-true" onclick="submitTrueFalse(true)">
+              <span class="opt-letter">✓</span>
+              <span>درست است</span>
+            </button>
+            <button type="button" class="option-btn" id="tf-btn-false" onclick="submitTrueFalse(false)">
+              <span class="opt-letter">✕</span>
+              <span>نادرست است</span>
+            </button>
+          </div>
+        `;
+      } else if (q.type === `match`) {
+        const indexedLeft = q.pairs.map((p, origIdx) => ({ text: p.left, origIdx }));
+        matchState = {
+          shuffledLeft: shuffleCopy(indexedLeft),
+          selectedRightIdx: null,
+          pairsMap: {}
+        };
+        html += `
+          <div style="font-size:0.88rem; color:var(--on-surface-variant);">
+            راهنما: ابتدا یک مورد را از ستون سمت راست انتخاب کنید، سپس همتای آن را در ستون سمت چپ بزنید.
+          </div>
+          <div class="matching-board" id="matching-board">
+            <div class="match-col">
+              <div class="match-col-title">عبارت یا مفهوم (ستون اول)</div>
+              ${q.pairs.map((p, rIdx) => `
+                <button type="button" class="match-item" id="match-right-${rIdx}" onclick="selectMatchRight(${rIdx})">
+                  <span>${escapeHtml(p.right)}</span>
+                  <span class="match-badge" id="match-rbadge-${rIdx}" style="display:none;"></span>
+                </button>
+              `).join(``)}
+            </div>
+            <div class="match-col">
+              <div class="match-col-title">پیام یا مصداق متناظر (ستون دوم)</div>
+              ${matchState.shuffledLeft.map((item, lIdx) => `
+                <button type="button" class="match-item" id="match-left-${lIdx}" onclick="selectMatchLeft(${lIdx})">
+                  <span>${escapeHtml(item.text)}</span>
+                  <span class="match-badge" id="match-lbadge-${lIdx}" style="display:none;"></span>
+                </button>
+              `).join(``)}
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <button type="button" class="btn btn-primary" id="match-submit-btn" onclick="submitMatching()" disabled>
+              بررسی تطبیق‌ها
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearMatching()">
+              پاک کردن جفت‌ها
+            </button>
+          </div>
+        `;
+      } else if (q.type === `descriptive`) {
+        html += `
+          <div class="field-wrap">
+            <label class="field-label" for="descriptive-answer-input">
+              پاسخ تحلیلی و استدلال خود را بنویسید (ارزیابی هوشمند کلیدواژه‌ها + پاسخ معیار کامل):
+            </label>
+            <textarea
+              id="descriptive-answer-input"
+              class="textarea-input"
+              rows="4"
+            ></textarea>
+          </div>
+          <div id="descriptive-validation-msg" style="font-size:0.86rem; color:var(--error); min-height:1.2em;"></div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="submitDescriptive()">
+              ثبت پاسخ و مشاهدهٔ تحلیل هوشمند
+            </button>
+          </div>
+        `;
+      }
+
+      if (qContainer) qContainer.innerHTML = html;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      startTimer();
+    }
+
+    function toggleRiddleHint() {
+      const box = document.getElementById(`riddle-hint-box`);
+      if (box) {
+        box.style.display = box.style.display === `none` ? `block` : `none`;
+      }
+    }
+
+    function getElapsedSeconds() {
+      return Math.max(1, Math.round((Date.now() - questionStartTs) / 1000));
+    }
+
+    function submitChoice(idx) {
+      if (currentQuestionAnswered) return;
+      const q = sessionQueue[sessionIndex];
+      if (!q) return;
+      const isCorrect = idx === q.correctIndex;
+      const elapsed = getElapsedSeconds();
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-btn-` + i);
+        if (!btn) return;
+        btn.disabled = true;
+        if (i === q.correctIndex) btn.classList.add(`is-correct`);
+        else if (i === idx && !isCorrect) btn.classList.add(`is-wrong`);
+      });
+
+      recordAnswer(q, isCorrect, elapsed, q.options[idx]);
+    }
+
+    function submitTrueFalse(choice) {
+      if (currentQuestionAnswered) return;
+      const q = sessionQueue[sessionIndex];
+      if (!q) return;
+      const isCorrect = choice === q.correctBool;
+      const elapsed = getElapsedSeconds();
+
+      const tBtn = document.getElementById(`tf-btn-true`);
+      const fBtn = document.getElementById(`tf-btn-false`);
+      if (tBtn) {
+        tBtn.disabled = true;
+        if (q.correctBool === true) tBtn.classList.add(`is-correct`);
+        else if (choice === true) tBtn.classList.add(`is-wrong`);
+      }
+      if (fBtn) {
+        fBtn.disabled = true;
+        if (q.correctBool === false) fBtn.classList.add(`is-correct`);
+        else if (choice === false) fBtn.classList.add(`is-wrong`);
+      }
+
+      recordAnswer(q, isCorrect, elapsed, choice ? `درست` : `نادرست`);
+    }
+
+    function selectMatchRight(rIdx) {
+      if (currentQuestionAnswered) return;
+      const q = sessionQueue[sessionIndex];
+      if (!q) return;
+      matchState.selectedRightIdx = rIdx;
+      q.pairs.forEach((_, idx) => {
+        const btn = document.getElementById(`match-right-` + idx);
+        if (btn) btn.classList.toggle(`is-selected`, idx === rIdx);
+      });
+    }
+
+    function selectMatchLeft(lIdx) {
+      if (currentQuestionAnswered || matchState.selectedRightIdx === null) return;
+      const rIdx = matchState.selectedRightIdx;
+      // Remove any previous right item mapped to this lIdx
+      Object.keys(matchState.pairsMap).forEach(k => {
+        if (matchState.pairsMap[k] === lIdx) delete matchState.pairsMap[k];
+      });
+      matchState.pairsMap[rIdx] = lIdx;
+      matchState.selectedRightIdx = null;
+      refreshMatchBadges();
+    }
+
+    function clearMatching() {
+      if (currentQuestionAnswered) return;
+      matchState.selectedRightIdx = null;
+      matchState.pairsMap = {};
+      refreshMatchBadges();
+    }
+
+    function refreshMatchBadges() {
+      const q = sessionQueue[sessionIndex];
+      if (!q) return;
+      q.pairs.forEach((_, rIdx) => {
+        const rBtn = document.getElementById(`match-right-` + rIdx);
+        const rBadge = document.getElementById(`match-rbadge-` + rIdx);
+        if (rBtn) rBtn.classList.remove(`is-selected`);
+        if (rBadge) {
+          if (matchState.pairsMap[rIdx] !== undefined) {
+            rBadge.style.display = `inline-flex`;
+            rBadge.className = `match-badge pair-color-` + rIdx;
+            rBadge.textContent = `جفت ` + toPersianDigits(rIdx + 1);
+          } else {
+            rBadge.style.display = `none`;
+          }
+        }
+      });
+
+      matchState.shuffledLeft.forEach((_, lIdx) => {
+        const lBadge = document.getElementById(`match-lbadge-` + lIdx);
+        if (!lBadge) return;
+        const matchedR = Object.keys(matchState.pairsMap).find(k => matchState.pairsMap[k] === lIdx);
+        if (matchedR !== undefined) {
+          const rNum = Number(matchedR);
+          lBadge.style.display = `inline-flex`;
+          lBadge.className = `match-badge pair-color-` + rNum;
+          lBadge.textContent = `جفت ` + toPersianDigits(rNum + 1);
+        } else {
+          lBadge.style.display = `none`;
+        }
+      });
+
+      const submitBtn = document.getElementById(`match-submit-btn`);
+      if (submitBtn) {
+        submitBtn.disabled = Object.keys(matchState.pairsMap).length < q.pairs.length;
+      }
+    }
+
+    function submitMatching() {
+      if (currentQuestionAnswered) return;
+      const q = sessionQueue[sessionIndex];
+      if (!q) return;
+      const elapsed = getElapsedSeconds();
+      let correctPairs = 0;
+
+      q.pairs.forEach((_, rIdx) => {
+        const lIdx = matchState.pairsMap[rIdx];
+        const leftObj = matchState.shuffledLeft[lIdx];
+        const isPairOk = leftObj && leftObj.origIdx === rIdx;
+        if (isPairOk) correctPairs += 1;
+
+        const rBtn = document.getElementById(`match-right-` + rIdx);
+        const lBtn = document.getElementById(`match-left-` + lIdx);
+        if (rBtn) {
+          rBtn.disabled = true;
+          rBtn.classList.add(isPairOk ? `is-correct` : `is-wrong`);
+        }
+        if (lBtn) {
+          lBtn.disabled = true;
+          lBtn.classList.add(isPairOk ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      const submitBtn = document.getElementById(`match-submit-btn`);
+      if (submitBtn) submitBtn.disabled = true;
+
+      const allRight = correctPairs === q.pairs.length;
+      const customNote = allRight
+        ? `تمام ${toPersianDigits(q.pairs.length)} جفت مفهومی را کاملاً دقیق متصل کردید.`
+        : `${toPersianDigits(correctPairs)} از ${toPersianDigits(q.pairs.length)} جفت را درست متصل کردید. تطبیق‌های صحیح را در پاسخ تشریحی ببینید.`;
+
+      recordAnswer(q, allRight, elapsed, `${correctPairs}/${q.pairs.length}`, customNote);
+    }
+
+    function submitDescriptive() {
+      if (currentQuestionAnswered) return;
+      const q = sessionQueue[sessionIndex];
+      const inp = document.getElementById(`descriptive-answer-input`);
+      const errMsg = document.getElementById(`descriptive-validation-msg`);
+      if (!q || !inp) return;
+      const text = inp.value.trim();
+
+      if (text.length < 15) {
+        if (errMsg) errMsg.textContent = `لطفاً دست‌کم یک جملهٔ کامل (حداقل ۱۵ نویسه) در استدلال خود بنویسید.`;
+        inp.focus();
+        return;
+      }
+      if (errMsg) errMsg.textContent = ``;
+      inp.disabled = true;
+
+      const elapsed = getElapsedSeconds();
+      const matchedKeywords = (q.keywords || []).filter(kw => text.includes(kw));
+      const isStrong = matchedKeywords.length >= 2 || text.length >= 55;
+      const keywordSummary = matchedKeywords.length > 0
+        ? `نقاط کلیدی شناسایی‌شده در نوشتهٔ شما: ` + matchedKeywords.map(k => `«${k}»`).join(`، `)
+        : `نوشتهٔ شما ثبت شد؛ برای تکمیل استدلال به کلیدواژه‌های پاسخ معیار زیر توجه کنید.`;
+
+      recordAnswer(q, isStrong, elapsed, text.slice(0, 60), keywordSummary);
+    }
+
+    function recordAnswer(q, isCorrect, elapsed, summaryText, customLeadMsg) {
+      currentQuestionAnswered = true;
+      stopTimer();
+
+      const basePts = DIFF_POINTS[q.difficulty] || 15;
+      let speedBonus = 0;
+      if (isCorrect && appState.timerMode === `timed` && elapsed <= 25) {
+        speedBonus = 5;
+      }
+
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+      } else {
+        appState.streak = 0;
+      }
+
+      const prev = appState.answeredQuestions[q.id];
+      const earnedNow = isCorrect ? basePts + speedBonus : 0;
+      const bestScoreForQ = prev ? Math.max(prev.scoreEarned || 0, earnedNow) : earnedNow;
+
+      appState.answeredQuestions[q.id] = {
+        isCorrect: prev ? (prev.isCorrect || isCorrect) : isCorrect,
+        scoreEarned: bestScoreForQ,
+        timeSpent: elapsed,
+        userAnswerSummary: summaryText
+      };
+
+      playFeedbackTone(isCorrect ? `success` : `error`);
+      persistState();
+      updateAllUI();
+
+      renderFeedbackPanel(q, isCorrect, earnedNow, customLeadMsg);
+    }
+
+    function renderFeedbackPanel(q, isCorrect, earnedPts, customLeadMsg) {
+      const fbContainer = document.getElementById(`feedback-container`);
+      if (!fbContainer) return;
+
+      const namePart = appState.studentName ? appState.studentName + ` عزیز` : `دانش‌آموز گرامی`;
+      const lead = customLeadMsg || (isCorrect
+        ? `آفرین ${escapeHtml(namePart)}! تحلیل و پاسخ شما کاملاً دقیق بود.`
+        : `${escapeHtml(namePart)}، این بار دقیق نبود؛ مرور پاسخ تشریحی زیر به شما کمک می‌کند.`);
+
+      let extraAnswerBody = ``;
+      if (q.type === `descriptive` && q.modelAnswer) {
+        extraAnswerBody = `<p style="margin:0 0 var(--space-sm);"><strong>پاسخ معیار کامل:</strong> ${escapeHtml(q.modelAnswer)}</p>`;
+      } else if (q.type === `match`) {
+        extraAnswerBody = `
+          <ul style="margin:0; padding-right:1.25rem; display:grid; gap:4px;">
+            ${q.pairs.map(p => `<li><strong>${escapeHtml(p.right)}</strong> ← ${escapeHtml(p.left)}</li>`).join(``)}
+          </ul>
+        `;
+      } else if (q.explanation) {
+        extraAnswerBody = `<p style="margin:0;">${escapeHtml(q.explanation)}</p>`;
+      }
+
+      const isLast = sessionIndex >= sessionQueue.length - 1;
+
+      fbContainer.style.display = `block`;
+      fbContainer.innerHTML = `
+        <div class="feedback-panel ${isCorrect ? `is-success` : `is-error`}">
+          <div class="feedback-header">
+            <span>${lead}</span>
+            <span class="badge-brass">
+              ${isCorrect ? `+${toPersianDigits(earnedPts)} امتیاز` : `۰ امتیاز (نیازمند مرور)`}
+            </span>
+          </div>
+          <div class="explanation-box">
+            <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">پاسخ تشریحی جامع:</div>
+            ${extraAnswerBody}
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="nextSessionQuestion()">
+              ${isLast ? `مشاهدهٔ خلاصه چالش` : `پرسش بعدی`}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextSessionQuestion() {
+      sessionIndex += 1;
+      renderCurrentQuestion();
+    }
+
+    function renderSessionSummary() {
+      stopTimer();
+      const qContainer = document.getElementById(`question-container`);
+      const fbContainer = document.getElementById(`feedback-container`);
+      const progText = document.getElementById(`arena-progress-text`);
+      if (progText) progText.textContent = `پایان چالش`;
+      if (fbContainer) fbContainer.style.display = `none`;
+
+      const solvedInSession = sessionQueue.filter(q => appState.answeredQuestions[q.id] && appState.answeredQuestions[q.id].isCorrect).length;
+      const stats = computeStats();
+      const studentDisplay = appState.studentName || `دانش‌آموز گرامی`;
+
+      if (qContainer) {
+        qContainer.innerHTML = `
+          <div class="feedback-panel is-info" style="text-align:center;">
+            <div style="font-size:1.25rem; font-weight:800;">خسته نباشید ${escapeHtml(studentDisplay)}! چالش این بخش با موفقیت به پایان رسید.</div>
+            <p style="margin:0;">
+              تعداد <strong>${toPersianDigits(solvedInSession)}</strong> از <strong>${toPersianDigits(sessionQueue.length)}</strong> پرسش این نوبت با موفقیت ثبت شده و مجموع امتیاز کل شما اکنون <strong>${toPersianDigits(stats.totalScore)}</strong> است.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-sm); margin-top:var(--space-xs);">
+              <button type="button" class="btn btn-primary" onclick="switchView('report'); closeGameArena();">
+                مشاهدهٔ کارنامه و نمودار پیشرفت
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="closeGameArena()">
+                انتخاب مرحلهٔ جدید
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* Study Guide Verses */
+    function renderStudyVerses() {
+      const container = document.getElementById(`study-verses-list`);
+      if (!container) return;
+
+      container.innerHTML = STUDY_VERSES.map(v => {
+        const studied = (appState.studiedVerses || []).includes(v.id);
+        return `
+          <article class="quran-block">
+            <div class="quran-label">
+              <span>${escapeHtml(v.ref)}</span>
+              <button type="button" class="btn btn-sm ${studied ? `btn-tertiary` : `btn-secondary`}" onclick="toggleVerseStudied('${v.id}')">
+                ${studied ? `✓ تدبّر و مطالعه شد` : `ثبت مطالعه آیه`}
+              </button>
+            </div>
+            <p class="quran-arabic" lang="ar" dir="rtl">${escapeHtml(v.arabic)}</p>
+            <div class="quran-translation-box">
+              <strong>ترجمه فارسی:</strong> ${escapeHtml(v.translation)}
+            </div>
+            <div style="font-size:0.92rem; color:var(--on-surface);">
+              <strong style="color:var(--primary);">پیام کلیدی درس چهارم:</strong> ${escapeHtml(v.takeaway)}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleVerseStudied(verseId) {
+      const list = new Set(appState.studiedVerses || []);
+      if (list.has(verseId)) list.delete(verseId);
+      else list.add(verseId);
+      appState.studiedVerses = Array.from(list);
+      persistState();
+      renderStudyVerses();
+    }
+
+    /* Badges & Leaderboard */
+    function renderBadgesGrid() {
+      const grid = document.getElementById(`badges-grid`);
+      const pill = document.getElementById(`badges-progress-pill`);
+      if (pill) {
+        pill.textContent = toPersianDigits(appState.unlockedBadges.length) + ` از ` + toPersianDigits(BADGES.length) + ` نشان کسب‌شده`;
+      }
+      if (!grid) return;
+
+      grid.innerHTML = BADGES.map(b => {
+        const unlocked = appState.unlockedBadges.includes(b.id);
+        return `
+          <article class="badge-card ${unlocked ? `is-unlocked` : ``}">
+            <div class="badge-icon-circle">
+              <i data-lucide="${b.icon}" width="22" height="22" aria-hidden="true"></i>
+            </div>
+            <h3 style="margin:0; font-size:1rem;">${escapeHtml(b.title)}</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--on-surface-variant);">${escapeHtml(b.desc)}</p>
+            <span class="${unlocked ? `badge-emerald` : `badge-brass`}" style="justify-self:center; margin-top:4px;">
+              ${unlocked ? `کسب‌شده` : `در انتظار فتح`}
+            </span>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById(`leaderboard-tbody`);
+      const sortEl = document.getElementById(`leaderboard-sort`);
+      if (!tbody) return;
+      const sortKey = sortEl ? sortEl.value : `score`;
+      const stats = computeStats();
+
+      const studentRow = {
+        name: (appState.studentName ? appState.studentName : `شما (دانش‌آموز فعلی)`) + ` — جایگاه زنده`,
+        score: stats.totalScore,
+        accuracy: stats.accuracy,
+        completed: stats.totalSolved,
+        rankTitle: stats.rankTitle,
+        isCurrent: true
+      };
+
+      const rows = BENCHMARK_PEERS.map(p => ({
+        ...p,
+        rankTitle: p.score >= 300 ? `حکیم آینده‌نگر` : (p.score >= 160 ? `اندیشه‌ورز آگاه` : `رهرو روشن‌بین`),
+        isCurrent: false
+      }));
+      rows.push(studentRow);
+
+      rows.sort((a, b) => {
+        if (b[sortKey] !== a[sortKey]) return b[sortKey] - a[sortKey];
+        return b.score - a.score;
+      });
+
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr class="${r.isCurrent ? `is-current-student` : ``}">
+          <td>${toPersianDigits(idx + 1)}</td>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r.rankTitle)}</td>
+          <td>${toPersianDigits(r.score)}</td>
+          <td>${toPersianDigits(r.accuracy)}٪</td>
+          <td>${toPersianDigits(r.completed)} / ${toPersianDigits(QUESTIONS.length)}</td>
+        </tr>
+      `).join(``);
+    }
+
+    /* Report Card & Chart */
+    function renderReportCard() {
+      const stats = computeStats();
+      const nameEl = document.getElementById(`report-student-name`);
+      const gradeBadge = document.getElementById(`report-grade-badge`);
+      const avgTimeBadge = document.getElementById(`report-avg-time`);
+      const diagEl = document.getElementById(`report-diagnosis`);
+      const typeEl = document.getElementById(`report-type-breakdown`);
+      const detailTbody = document.getElementById(`report-detail-tbody`);
+
+      if (nameEl) {
+        nameEl.textContent = appState.studentName && appState.studentName.trim()
+          ? appState.studentName
+          : `دانش‌آموز مهمان (برای ثبت نام رسمی در کارنامه، نام خود را در بالا وارد کنید)`;
+      }
+
+      let gradeText = `ارزیابی: در انتظار شروع`;
+      if (stats.totalSolved > 0) {
+        if (stats.accuracy >= 85 && stats.progressPct >= 70) gradeText = `ارزیابی: بسیار عالی (تسلط کامل)`;
+        else if (stats.accuracy >= 70) gradeText = `ارزیابی: خوب و رو به رشد`;
+        else gradeText = `ارزیابی: نیازمند مرور درسنامه`;
+      }
+      if (gradeBadge) gradeBadge.textContent = gradeText;
+      if (avgTimeBadge) avgTimeBadge.textContent = `میانگین زمان پاسخ: ${toPersianDigits(stats.avgTime)} ثانیه`;
+
+      if (diagEl) {
+        if (stats.totalSolved === 0) {
+          diagEl.innerHTML = `هنوز پرسشی را پاسخ نداده‌اید. از بخش <strong>«داشبورد و بازی آموزشی»</strong> یکی از مراحل را آغاز کنید تا نقاط قوت و نیاز به مرور شما تحلیل شود.`;
+        } else {
+          const stageScores = STAGES.map(s => {
+            const qs = QUESTIONS.filter(q => q.stage === s.id);
+            const ok = qs.filter(q => appState.answeredQuestions[q.id] && appState.answeredQuestions[q.id].isCorrect).length;
+            return { stage: s, pct: Math.round((ok / qs.length) * 100) };
+          });
+          const best = stageScores.slice().sort((a, b) => b.pct - a.pct)[0];
+          const weakest = stageScores.slice().sort((a, b) => a.pct - b.pct)[0];
+          diagEl.innerHTML = `
+            <p style="margin:0 0 var(--space-xs);"><strong>نقطهٔ قوت اصلی:</strong> تسلط <strong>${toPersianDigits(best.pct)}٪</strong> در «${escapeHtml(best.stage.title)}».</p>
+            <p style="margin:0;"><strong>اولویت مرور پیشنهادی:</strong> محور «${escapeHtml(weakest.stage.title)}» (${toPersianDigits(weakest.pct)}٪ تسلط). پیشنهاد می‌شود از دکمهٔ «مرور اشتباهات و سوالات حل‌نشده» در داشبورد استفاده کنید.</p>
+          `;
+        }
+      }
+
+      if (typeEl) {
+        const types = Object.keys(TYPE_LABELS);
+        typeEl.innerHTML = types.map(t => {
+          const qs = QUESTIONS.filter(q => q.type === t);
+          const ok = qs.filter(q => appState.answeredQuestions[q.id] && appState.answeredQuestions[q.id].isCorrect).length;
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; padding:4px 0; border-bottom:var(--warm-hairline);">
+              <span>${escapeHtml(TYPE_LABELS[t])}</span>
+              <strong>${toPersianDigits(ok)} از ${toPersianDigits(qs.length)} صحیح</strong>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (detailTbody) {
+        detailTbody.innerHTML = QUESTIONS.map((q, idx) => {
+          const rec = appState.answeredQuestions[q.id];
+          const stg = STAGES.find(s => s.id === q.stage);
+          let statusBadge = `<span class="badge-brass">پاسخ‌داده‌نشده</span>`;
+          if (rec) {
+            statusBadge = rec.isCorrect
+              ? `<span class="badge-emerald">پاسخ صحیح</span>`
+              : `<span class="badge-terracotta">نیازمند مرور</span>`;
+          }
+          return `
+            <tr>
+              <td>${toPersianDigits(idx + 1)}</td>
+              <td>${escapeHtml(stg ? stg.shortName : ``)}</td>
+              <td>${escapeHtml(TYPE_LABELS[q.type])}</td>
+              <td>${escapeHtml(DIFF_LABELS[q.difficulty])}</td>
+              <td>${statusBadge}</td>
+              <td>${toPersianDigits(rec ? rec.scoreEarned : 0)}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      if (currentView === `report`) {
+        renderMasteryChart();
+      }
+    }
+
+    function renderMasteryChart() {
+      const canvas = document.getElementById(`mastery-chart`);
+      if (!canvas || typeof window.Chart !== `function`) return;
+
+      const labels = STAGES.map(s => s.shortName);
+      const dataVals = STAGES.map(s => {
+        const qs = QUESTIONS.filter(q => q.stage === s.id);
+        const ok = qs.filter(q => appState.answeredQuestions[q.id] && appState.answeredQuestions[q.id].isCorrect).length;
+        return Math.round((ok / qs.length) * 100);
+      });
+
+      const styles = getComputedStyle(document.documentElement);
+      const barColor = styles.getPropertyValue(`--data-1`).trim();
+      const borderColor = styles.getPropertyValue(`--data-2`).trim();
+      const textColor = styles.getPropertyValue(`--on-surface`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+
+      if (masteryChartInstance) {
+        masteryChartInstance.destroy();
+      }
+
+      masteryChartInstance = new window.Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels,
+          datasets: [{
+            label: `درصد تسلط`,
+            data: dataVals,
+            backgroundColor: barColor,
+            borderColor: borderColor,
+            borderWidth: 1,
+            borderRadius: { topLeft: 6, topRight: 6 }
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `تسلط: ` + toPersianDigits(ctx.parsed.y) + `٪`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                color: textColor,
+                font: { family: `Vazirmatn` },
+                callback: v => toPersianDigits(v) + `٪`
+              },
+              grid: { color: gridColor }
+            },
+            x: {
+              ticks: {
+                color: textColor,
+                font: { family: `Vazirmatn`, size: 11 }
+              },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function exportReportCard() {
+      const stats = computeStats();
+      const student = appState.studentName || `دانش‌آموز مهمان`;
+      const lines = [
+        `بسم الله الرحمن الرحیم`,
+        `کارنامه تحلیلی بازی آموزشی — دین و زندگی پایه دهم`,
+        `عنوان درس: درس چهارم: آینده روشن`,
+        `تهیه‌کننده: لیلا بیگی خردمند`,
+        `نام و نام خانوادگی دانش‌آموز: ${student}`,
+        `----------------------------------------`,
+        `امتیاز کل: ${stats.totalScore}`,
+        `رتبه علمی: ${stats.rankTitle}`,
+        `پیشرفت کل: ${stats.progressPct}% (${stats.totalSolved} از ${QUESTIONS.length} پرسش)`,
+        `دقت پاسخ‌گویی: ${stats.accuracy}%`,
+        `بهترین زنجیره پاسخ صحیح: ${appState.bestStreak}`,
+        `تعداد نشان‌های افتخار: ${appState.unlockedBadges.length} از ${BADGES.length}`,
+        `----------------------------------------`,
+        `عملکرد به تفکیک مراحل:`
+      ];
+
+      STAGES.forEach(s => {
+        const qs = QUESTIONS.filter(q => q.stage === s.id);
+        const ok = qs.filter(q => appState.answeredQuestions[q.id] && appState.answeredQuestions[q.id].isCorrect).length;
+        lines.push(`- مرحله ${s.id} (${s.title}): ${ok} از ${qs.length} پاسخ صحیح`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-ayandeh-roshan.txt`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای تأیید بازنشانی دوباره کلیک کنید`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `بازنشانی پیشرفت`;
+          }
+        }, 5000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `بازنشانی پیشرفت`;
+      appState.answeredQuestions = {};
+      appState.unlockedBadges = [];
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.studiedVerses = [];
+      closeGameArena();
+      persistState();
+      updateAllUI();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              studentName: typeof saved.studentName === `string` ? saved.studentName : ``,
+              answeredQuestions: saved.answeredQuestions && typeof saved.answeredQuestions === `object` ? saved.answeredQuestions : {},
+              unlockedBadges: Array.isArray(saved.unlockedBadges) ? saved.unlockedBadges : [],
+              streak: Number(saved.streak) || 0,
+              bestStreak: Number(saved.bestStreak) || 0,
+              studiedVerses: Array.isArray(saved.studiedVerses) ? saved.studiedVerses : [],
+              timerMode: saved.timerMode === `untimed` ? `untimed` : `timed`,
+              soundEnabled: saved.soundEnabled !== false
+            };
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default initial state
+      }
+
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+      const timerSel = document.getElementById(`filter-timer`);
+      if (timerSel) {
+        timerSel.value = appState.timerMode;
+      }
+
+      updateAllUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
